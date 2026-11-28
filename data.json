@@ -1,11 +1,67 @@
 {
-  "lastUpdated": "28 Nov 2026, 10:29 AM IST",
+  "lastUpdated": "28 Nov 2026, 10:54 AM IST",
   "marketMood": {
     "regime": "DULL",
-    "breadth200DMA": "50.0%",
+    "breadth200DMA": "60.0%",
     "nifty3M": "+1.43%"
   },
   "sectors": [
+    {
+      "name": "Capital Markets & Exchanges",
+      "ret": "+17.09%",
+      "today": "+1.60%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        103.04,
+        104.58,
+        107.92,
+        109.47,
+        112.81,
+        114.35,
+        117.09
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "CDSL",
+          "sym": "CDSL",
+          "mcap": "30,368",
+          "price": "\u20b91,453.0",
+          "chg": "+0.83%"
+        },
+        {
+          "name": "BSE",
+          "sym": "BSE",
+          "mcap": "160,218",
+          "price": "\u20b93,945.0",
+          "chg": "-1.14%"
+        },
+        {
+          "name": "MCX",
+          "sym": "MCX",
+          "mcap": "99,260",
+          "price": "\u20b93,900.0",
+          "chg": "+1.69%"
+        },
+        {
+          "name": "ANGELONE",
+          "sym": "ANGELONE",
+          "mcap": "34,409",
+          "price": "\u20b9376.0",
+          "chg": "+5.03%"
+        }
+      ]
+    },
     {
       "name": "Pharma - API & Formulations",
       "ret": "+14.12%",
@@ -13,17 +69,23 @@
       "stocksCount": 4,
       "data": [
         100.0,
-        103.5,
-        107.1,
-        110.6,
-        114.1
+        102.62,
+        103.73,
+        106.65,
+        107.77,
+        110.69,
+        111.8,
+        114.12
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
@@ -57,23 +119,85 @@
       ]
     },
     {
+      "name": "Hotels & Hospitality",
+      "ret": "+10.54%",
+      "today": "+0.21%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        102.11,
+        102.71,
+        105.12,
+        105.72,
+        108.13,
+        108.73,
+        110.54
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "INDHOTEL",
+          "sym": "INDHOTEL",
+          "mcap": "125,945",
+          "price": "\u20b9884.8",
+          "chg": "-0.21%"
+        },
+        {
+          "name": "EIHOTEL",
+          "sym": "EIHOTEL",
+          "mcap": "21,122",
+          "price": "\u20b9337.75",
+          "chg": "+1.52%"
+        },
+        {
+          "name": "CHALET",
+          "sym": "CHALET",
+          "mcap": "18,824",
+          "price": "\u20b9859.55",
+          "chg": "-0.64%"
+        },
+        {
+          "name": "LEMONTREE",
+          "sym": "LEMONTREE",
+          "mcap": "9,784",
+          "price": "\u20b9123.56",
+          "chg": "+0.17%"
+        }
+      ]
+    },
+    {
       "name": "CNC Machines",
       "ret": "+10.27%",
       "today": "+1.23%",
       "stocksCount": 3,
       "data": [
         100.0,
-        102.6,
-        105.1,
-        107.7,
-        110.3
+        102.07,
+        102.63,
+        105.0,
+        105.57,
+        107.94,
+        108.5,
+        110.27
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
@@ -100,23 +224,659 @@
       ]
     },
     {
-      "name": "Defence & Aerospace",
-      "ret": "+0.30%",
-      "today": "+3.54%",
+      "name": "Hospitals & Diagnostics",
+      "ret": "+4.24%",
+      "today": "-1.78%",
       "stocksCount": 4,
       "data": [
         100.0,
-        100.1,
-        100.2,
-        100.2,
-        100.3
+        101.21,
+        100.91,
+        102.42,
+        102.12,
+        103.63,
+        103.33,
+        104.24
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "APOLLOHOSP",
+          "sym": "APOLLOHOSP",
+          "mcap": "131,247",
+          "price": "\u20b99,128.0",
+          "chg": "-1.02%"
+        },
+        {
+          "name": "MAXHEALTH",
+          "sym": "MAXHEALTH",
+          "mcap": "104,314",
+          "price": "\u20b91,071.3",
+          "chg": "-0.92%"
+        },
+        {
+          "name": "MEDANTA",
+          "sym": "MEDANTA",
+          "mcap": "39,624",
+          "price": "\u20b91,473.7",
+          "chg": "-2.50%"
+        },
+        {
+          "name": "LALPATHLAB",
+          "sym": "LALPATHLAB",
+          "mcap": "33,163",
+          "price": "\u20b91,983.3",
+          "chg": "-2.68%"
+        }
+      ]
+    },
+    {
+      "name": "Pharma - CDMO",
+      "ret": "+1.80%",
+      "today": "+1.18%",
+      "stocksCount": 2,
+      "data": [
+        100.0,
+        100.86,
+        100.21,
+        101.37,
+        100.73,
+        101.89,
+        101.24,
+        101.8
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "SYNGENE",
+          "sym": "SYNGENE",
+          "mcap": "18,000",
+          "price": "\u20b9447.85",
+          "chg": "+0.87%"
+        },
+        {
+          "name": "NEULANDLAB",
+          "sym": "NEULANDLAB",
+          "mcap": "27,501",
+          "price": "\u20b921,435.0",
+          "chg": "+1.50%"
+        }
+      ]
+    },
+    {
+      "name": "Jewellery & Retail",
+      "ret": "-1.92%",
+      "today": "+0.69%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        100.33,
+        99.15,
+        99.78,
+        98.6,
+        99.23,
+        98.05,
+        98.08
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "TITAN",
+          "sym": "TITAN",
+          "mcap": "414,845",
+          "price": "\u20b94,675.3",
+          "chg": "+0.95%"
+        },
+        {
+          "name": "KALYANKJIL",
+          "sym": "KALYANKJIL",
+          "mcap": "68,110",
+          "price": "\u20b9659.5",
+          "chg": "+3.08%"
+        },
+        {
+          "name": "SENCO",
+          "sym": "SENCO",
+          "mcap": "4,911",
+          "price": "\u20b9299.65",
+          "chg": "-1.58%"
+        },
+        {
+          "name": "TRENT",
+          "sym": "TRENT",
+          "mcap": "174,527",
+          "price": "\u20b93,273.0",
+          "chg": "+0.32%"
+        }
+      ]
+    },
+    {
+      "name": "Railways & Rolling Stock",
+      "ret": "-2.07%",
+      "today": "+2.02%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        100.3,
+        99.11,
+        99.71,
+        98.52,
+        99.12,
+        97.93,
+        97.93
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "RVNL",
+          "sym": "RVNL",
+          "mcap": "39,761",
+          "price": "\u20b9190.7",
+          "chg": "+1.90%"
+        },
+        {
+          "name": "IRFC",
+          "sym": "IRFC",
+          "mcap": "107,488",
+          "price": "\u20b982.25",
+          "chg": "-0.06%"
+        },
+        {
+          "name": "TITAGARH",
+          "sym": "TITAGARH",
+          "mcap": "10,119",
+          "price": "\u20b9751.35",
+          "chg": "+0.47%"
+        },
+        {
+          "name": "TEXRAIL",
+          "sym": "TEXRAIL",
+          "mcap": "5,080",
+          "price": "\u20b9124.85",
+          "chg": "+5.76%"
+        }
+      ]
+    },
+    {
+      "name": "Heat Exchangers",
+      "ret": "-3.23%",
+      "today": "+3.42%",
+      "stocksCount": 2,
+      "data": [
+        100.0,
+        100.14,
+        98.78,
+        99.22,
+        97.85,
+        98.29,
+        96.93,
+        96.77
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "UNIMECH",
+          "sym": "UNIMECH",
+          "mcap": "9,411",
+          "price": "\u20b91,848.9",
+          "chg": "+5.09%"
+        },
+        {
+          "name": "THERMAX",
+          "sym": "THERMAX",
+          "mcap": "30,666",
+          "price": "\u20b92,722.3",
+          "chg": "+1.74%"
+        }
+      ]
+    },
+    {
+      "name": "Auto Ancillaries - EV",
+      "ret": "-4.12%",
+      "today": "+0.09%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        100.01,
+        98.52,
+        98.83,
+        97.35,
+        97.66,
+        96.17,
+        95.88
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "SONACOMS",
+          "sym": "SONACOMS",
+          "mcap": "54,990",
+          "price": "\u20b9879.0",
+          "chg": "-0.28%"
+        },
+        {
+          "name": "UNOMINDA",
+          "sym": "UNOMINDA",
+          "mcap": "78,189",
+          "price": "\u20b91,354.0",
+          "chg": "-2.59%"
+        },
+        {
+          "name": "KPITTECH",
+          "sym": "KPITTECH",
+          "mcap": "14,156",
+          "price": "\u20b9520.0",
+          "chg": "-0.42%"
+        },
+        {
+          "name": "OLECTRA",
+          "sym": "OLECTRA",
+          "mcap": "8,369",
+          "price": "\u20b91,019.6",
+          "chg": "+3.67%"
+        }
+      ]
+    },
+    {
+      "name": "Precision Engineering",
+      "ret": "-4.39%",
+      "today": "+2.48%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        99.97,
+        98.45,
+        98.72,
+        97.19,
+        97.46,
+        95.94,
+        95.61
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "MTARTECH",
+          "sym": "MTARTECH",
+          "mcap": "17,842",
+          "price": "\u20b95,800.5",
+          "chg": "+2.60%"
+        },
+        {
+          "name": "AZAD",
+          "sym": "AZAD",
+          "mcap": "15,536",
+          "price": "\u20b92,405.6",
+          "chg": "+3.40%"
+        },
+        {
+          "name": "UNIMECH",
+          "sym": "UNIMECH",
+          "mcap": "9,411",
+          "price": "\u20b91,848.9",
+          "chg": "+5.09%"
+        },
+        {
+          "name": "SHANTIGEAR",
+          "sym": "SHANTIGEAR",
+          "mcap": "3,744",
+          "price": "\u20b9487.85",
+          "chg": "-1.18%"
+        }
+      ]
+    },
+    {
+      "name": "Specialty Chemicals",
+      "ret": "-5.30%",
+      "today": "+1.40%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        99.84,
+        98.19,
+        98.33,
+        96.67,
+        96.81,
+        95.16,
+        94.7
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "DEEPAKNTR",
+          "sym": "DEEPAKNTR",
+          "mcap": "20,991",
+          "price": "\u20b91,539.0",
+          "chg": "+1.13%"
+        },
+        {
+          "name": "SRF",
+          "sym": "SRF",
+          "mcap": "75,865",
+          "price": "\u20b92,559.5",
+          "chg": "+1.71%"
+        },
+        {
+          "name": "NAVINFLUOR",
+          "sym": "NAVINFLUOR",
+          "mcap": "53,675",
+          "price": "\u20b910,456.5",
+          "chg": "+1.82%"
+        },
+        {
+          "name": "PIIND",
+          "sym": "PIIND",
+          "mcap": "24,364",
+          "price": "\u20b91,606.0",
+          "chg": "+0.93%"
+        }
+      ]
+    },
+    {
+      "name": "Bearings & Industrial",
+      "ret": "-6.01%",
+      "today": "-0.03%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        99.74,
+        97.98,
+        98.02,
+        96.27,
+        96.31,
+        94.55,
+        93.99
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "SCHAEFFLER",
+          "sym": "SCHAEFFLER",
+          "mcap": "57,190",
+          "price": "\u20b93,658.9",
+          "chg": "-1.16%"
+        },
+        {
+          "name": "SKFINDIA",
+          "sym": "SKFINDIA",
+          "mcap": "7,136",
+          "price": "\u20b91,443.5",
+          "chg": "+0.42%"
+        },
+        {
+          "name": "TIMKEN",
+          "sym": "TIMKEN",
+          "mcap": "23,201",
+          "price": "\u20b93,084.5",
+          "chg": "+0.64%"
+        }
+      ]
+    },
+    {
+      "name": "Pigments & Coatings",
+      "ret": "-8.32%",
+      "today": "-0.28%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        99.41,
+        97.32,
+        97.03,
+        94.95,
+        94.66,
+        92.57,
+        91.68
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "SUDARSCHEM",
+          "sym": "SUDARSCHEM",
+          "mcap": "8,561",
+          "price": "\u20b91,075.05",
+          "chg": "-2.00%"
+        },
+        {
+          "name": "ASIANPAINT",
+          "sym": "ASIANPAINT",
+          "mcap": "242,741",
+          "price": "\u20b92,532.6",
+          "chg": "-0.41%"
+        },
+        {
+          "name": "BERGEPAINT",
+          "sym": "BERGEPAINT",
+          "mcap": "54,435",
+          "price": "\u20b9466.85",
+          "chg": "+1.57%"
+        }
+      ]
+    },
+    {
+      "name": "Pipes & Fittings",
+      "ret": "-8.96%",
+      "today": "+0.96%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        99.32,
+        97.14,
+        96.76,
+        94.58,
+        94.2,
+        92.02,
+        91.04
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "ASTRAL",
+          "sym": "ASTRAL",
+          "mcap": "33,917",
+          "price": "\u20b91,262.5",
+          "chg": "+0.33%"
+        },
+        {
+          "name": "SUPREMEIND",
+          "sym": "SUPREMEIND",
+          "mcap": "40,666",
+          "price": "\u20b93,200.0",
+          "chg": "+1.27%"
+        },
+        {
+          "name": "FINPIPE",
+          "sym": "FINPIPE",
+          "mcap": "8,983",
+          "price": "\u20b9145.29",
+          "chg": "-0.12%"
+        },
+        {
+          "name": "PRINCEPIPE",
+          "sym": "PRINCEPIPE",
+          "mcap": "3,222",
+          "price": "\u20b9291.4",
+          "chg": "+2.35%"
+        }
+      ]
+    },
+    {
+      "name": "EMS - Contract Manufacturing",
+      "ret": "-9.42%",
+      "today": "+2.02%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        99.25,
+        97.01,
+        96.56,
+        94.32,
+        93.87,
+        91.63,
+        90.58
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "DIXON",
+          "sym": "DIXON",
+          "mcap": "80,366",
+          "price": "\u20b913,138.0",
+          "chg": "+3.30%"
+        },
+        {
+          "name": "KAYNES",
+          "sym": "KAYNES",
+          "mcap": "18,318",
+          "price": "\u20b92,725.0",
+          "chg": "+0.80%"
+        },
+        {
+          "name": "SYRMA",
+          "sym": "SYRMA",
+          "mcap": "28,932",
+          "price": "\u20b91,502.0",
+          "chg": "+1.56%"
+        },
+        {
+          "name": "CYIENTDLM",
+          "sym": "CYIENTDLM",
+          "mcap": "6,251",
+          "price": "\u20b9787.5",
+          "chg": "+2.41%"
+        }
+      ]
+    },
+    {
+      "name": "Defence & Aerospace",
+      "ret": "-11.25%",
+      "today": "+3.30%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        98.99,
+        96.49,
+        95.78,
+        93.27,
+        92.56,
+        90.06,
+        88.75
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
@@ -141,54 +901,179 @@
           "chg": "+4.02%"
         },
         {
-          "name": "UNIMECH",
-          "sym": "UNIMECH",
-          "mcap": "9,411",
-          "price": "\u20b91,848.9",
-          "chg": "+5.09%"
+          "name": "BDL",
+          "sym": "BDL",
+          "mcap": "39,497",
+          "price": "\u20b91,077.5",
+          "chg": "+4.13%"
         }
       ]
     },
     {
-      "name": "EMS - Contract Manufacturing",
-      "ret": "-13.35%",
-      "today": "+1.89%",
-      "stocksCount": 3,
+      "name": "Engineered Goods",
+      "ret": "-12.25%",
+      "today": "+1.48%",
+      "stocksCount": 4,
       "data": [
         100.0,
-        96.7,
-        93.3,
-        90.0,
-        86.6
+        98.85,
+        96.2,
+        95.35,
+        92.7,
+        91.85,
+        89.2,
+        87.75
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
-          "name": "DIXON",
-          "sym": "DIXON",
-          "mcap": "80,366",
-          "price": "\u20b913,138.0",
-          "chg": "+3.30%"
+          "name": "CUMMINSIND",
+          "sym": "CUMMINSIND",
+          "mcap": "116,576",
+          "price": "\u20b94,205.5",
+          "chg": "+2.55%"
         },
         {
-          "name": "KAYNES",
-          "sym": "KAYNES",
-          "mcap": "18,318",
-          "price": "\u20b92,725.0",
-          "chg": "+0.80%"
+          "name": "ABB",
+          "sym": "ABB",
+          "mcap": "149,607",
+          "price": "\u20b97,060.0",
+          "chg": "+1.43%"
         },
         {
-          "name": "SYRMA",
-          "sym": "SYRMA",
-          "mcap": "28,932",
-          "price": "\u20b91,502.0",
-          "chg": "+1.56%"
+          "name": "SIEMENS",
+          "sym": "SIEMENS",
+          "mcap": "128,025",
+          "price": "\u20b93,595.0",
+          "chg": "+0.51%"
+        },
+        {
+          "name": "CGPOWER",
+          "sym": "CGPOWER",
+          "mcap": "124,936",
+          "price": "\u20b9793.0",
+          "chg": "+1.41%"
+        }
+      ]
+    },
+    {
+      "name": "Power Transmission & EPC",
+      "ret": "-14.88%",
+      "today": "+0.36%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        98.47,
+        95.45,
+        94.22,
+        91.2,
+        89.97,
+        86.95,
+        85.12
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "KPIL",
+          "sym": "KPIL",
+          "mcap": "22,615",
+          "price": "\u20b91,324.3",
+          "chg": "+0.77%"
+        },
+        {
+          "name": "KEC",
+          "sym": "KEC",
+          "mcap": "7,785",
+          "price": "\u20b9292.45",
+          "chg": "-1.68%"
+        },
+        {
+          "name": "SKIPPER",
+          "sym": "SKIPPER",
+          "mcap": "6,231",
+          "price": "\u20b9510.2",
+          "chg": "+0.99%"
+        },
+        {
+          "name": "VIKRAN",
+          "sym": "VIKRAN",
+          "mcap": "1,285",
+          "price": "\u20b949.83",
+          "chg": "+1.34%"
+        }
+      ]
+    },
+    {
+      "name": "Data Centers & Infra",
+      "ret": "-16.95%",
+      "today": "+1.38%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        98.18,
+        94.86,
+        93.34,
+        90.01,
+        88.49,
+        85.17,
+        83.05
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "NETWEB",
+          "sym": "NETWEB",
+          "mcap": "24,561",
+          "price": "\u20b94,131.6",
+          "chg": "+1.84%"
+        },
+        {
+          "name": "AURIONPRO",
+          "sym": "AURIONPRO",
+          "mcap": "3,120",
+          "price": "\u20b9564.65",
+          "chg": "-0.59%"
+        },
+        {
+          "name": "E2E",
+          "sym": "E2E",
+          "mcap": "10,254",
+          "price": "\u20b9498.75",
+          "chg": "+4.80%"
+        },
+        {
+          "name": "TECHNOE",
+          "sym": "TECHNOE",
+          "mcap": "10,404",
+          "price": "\u20b9894.6",
+          "chg": "-0.54%"
         }
       ]
     },
@@ -199,17 +1084,23 @@
       "stocksCount": 3,
       "data": [
         100.0,
-        95.5,
-        91.1,
-        86.6,
-        82.2
+        98.05,
+        94.6,
+        92.95,
+        89.51,
+        87.86,
+        84.41,
+        82.16
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
@@ -236,23 +1127,134 @@
       ]
     },
     {
+      "name": "Solar & Renewables",
+      "ret": "-20.69%",
+      "today": "+0.05%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        97.64,
+        93.79,
+        91.73,
+        87.88,
+        85.82,
+        81.97,
+        79.31
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "WAAREEENER",
+          "sym": "WAAREEENER",
+          "mcap": "68,375",
+          "price": "\u20b92,377.0",
+          "chg": "-0.34%"
+        },
+        {
+          "name": "PREMIERENE",
+          "sym": "PREMIERENE",
+          "mcap": "36,644",
+          "price": "\u20b9811.5",
+          "chg": "+1.00%"
+        },
+        {
+          "name": "BORORENEW",
+          "sym": "BORORENEW",
+          "mcap": "5,448",
+          "price": "\u20b9370.15",
+          "chg": "-0.50%"
+        }
+      ]
+    },
+    {
+      "name": "Wires & Cables",
+      "ret": "-22.78%",
+      "today": "+1.88%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        97.35,
+        93.19,
+        90.84,
+        86.68,
+        84.33,
+        80.17,
+        77.22
+      ],
+      "niftyCurve": [
+        100.0,
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
+      ],
+      "stocks": [
+        {
+          "name": "POLYCAB",
+          "sym": "POLYCAB",
+          "mcap": "111,952",
+          "price": "\u20b97,429.0",
+          "chg": "+1.07%"
+        },
+        {
+          "name": "KEI",
+          "sym": "KEI",
+          "mcap": "35,904",
+          "price": "\u20b93,753.9",
+          "chg": "+2.96%"
+        },
+        {
+          "name": "FINCABLES",
+          "sym": "FINCABLES",
+          "mcap": "18,100",
+          "price": "\u20b91,183.5",
+          "chg": "+2.68%"
+        },
+        {
+          "name": "RRKABEL",
+          "sym": "RRKABEL",
+          "mcap": "20,669",
+          "price": "\u20b91,827.4",
+          "chg": "+0.82%"
+        }
+      ]
+    },
+    {
       "name": "Chemicals - Amines",
       "ret": "-25.27%",
       "today": "+2.47%",
       "stocksCount": 2,
       "data": [
         100.0,
-        93.7,
-        87.4,
-        81.0,
-        74.7
+        96.99,
+        92.48,
+        89.77,
+        85.26,
+        82.55,
+        78.04,
+        74.73
       ],
       "niftyCurve": [
         100.0,
-        100.4,
-        100.7,
-        101.1,
-        101.4
+        100.2,
+        100.41,
+        100.61,
+        100.82,
+        101.02,
+        101.23,
+        101.43
       ],
       "stocks": [
         {
@@ -292,6 +1294,15 @@
       "daily": "+0.80%"
     },
     {
+      "company": "JYOTI CNC AUTOMATION LTD",
+      "score": 47,
+      "date": "28/11/2026",
+      "curPE": 79.8,
+      "fwdPE": 42.6,
+      "ret": "+1.85%",
+      "daily": "+0.79%"
+    },
+    {
       "company": "CYIENT DLM LIMITED",
       "score": 37,
       "date": "28/11/2026",
@@ -301,6 +1312,24 @@
       "daily": "+2.41%"
     },
     {
+      "company": "AZAD ENGINEERING LIMITED",
+      "score": 36,
+      "date": "28/11/2026",
+      "curPE": 109.6,
+      "fwdPE": 69.9,
+      "ret": "-15.61%",
+      "daily": "+3.40%"
+    },
+    {
+      "company": "NETWEB TECH INDIA LTD",
+      "score": 28,
+      "date": "28/11/2026",
+      "curPE": 64.6,
+      "fwdPE": 46.3,
+      "ret": "-22.38%",
+      "daily": "+1.84%"
+    },
+    {
       "company": "BHARAT ELECTRONICS LTD",
       "score": 22,
       "date": "28/11/2026",
@@ -308,6 +1337,15 @@
       "fwdPE": 36.8,
       "ret": "-0.11%",
       "daily": "+1.72%"
+    },
+    {
+      "company": "BSE LIMITED",
+      "score": 22,
+      "date": "28/11/2026",
+      "curPE": 52.7,
+      "fwdPE": 41.2,
+      "ret": "+15.86%",
+      "daily": "-1.14%"
     },
     {
       "company": "VOLTAMP TRANSFORMERS LTD",
@@ -326,6 +1364,15 @@
       "fwdPE": 22.7,
       "ret": "-3.85%",
       "daily": "-0.05%"
+    },
+    {
+      "company": "CENTRAL DEPO SER (I) LTD",
+      "score": 20,
+      "date": "28/11/2026",
+      "curPE": 60.1,
+      "fwdPE": 48.0,
+      "ret": "+2.71%",
+      "daily": "+0.83%"
     },
     {
       "company": "SUBEX LTD",
@@ -372,7 +1419,7 @@
       "val": "Order Win",
       "dur": "12-24m",
       "annVal": "Order Win",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -382,7 +1429,7 @@
       "val": "INR40,000 Crore",
       "dur": "12-24m",
       "annVal": "INR40,000 Crore",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -392,7 +1439,7 @@
       "val": "Order Win",
       "dur": "12-24m",
       "annVal": "Order Win",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -402,7 +1449,7 @@
       "val": "INR21,296 Crore",
       "dur": "12-24m",
       "annVal": "INR21,296 Crore",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -412,7 +1459,7 @@
       "val": "Order Win",
       "dur": "12-24m",
       "annVal": "Order Win",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -422,7 +1469,7 @@
       "val": "INR6,042 Crore",
       "dur": "12-24m",
       "annVal": "INR6,042 Crore",
-      "pct": "Live News",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     },
     {
@@ -432,52 +1479,71 @@
       "val": "Order Win",
       "dur": "12-24m",
       "annVal": "Order Win",
-      "pct": "Live News",
+      "pct": "Live Filing",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "SKIPPER",
+      "client": "Skipper Ltd (BOM:538562) (Q1 2027) Earnings Call Highlights: Record Orde...",
+      "date": "2026-08-14",
+      "val": "Order Win",
+      "dur": "12-24m",
+      "annVal": "Order Win",
+      "pct": "Live Filing",
       "rev": "NSE/BSE"
     }
   ],
   "vahan": [
     {
-      "oem": "HERO MOTOCORP",
-      "jun": "Tracked",
-      "jul": "Tracked",
-      "aug": "Tracked",
+      "oem": "HERO MOTOCORP LTD",
+      "jun": "4,42,040",
+      "jul": "4,49,540",
+      "aug": "4,13,388",
       "sep": "Rev +22.5%",
       "yoy": "-7.1%",
       "share": "28.8%"
     },
     {
-      "oem": "TVS MOTOR",
-      "jun": "Tracked",
-      "jul": "Tracked",
-      "aug": "Tracked",
+      "oem": "HONDA MOTORCYCLE (HMSI)",
+      "jun": "4,83,039",
+      "jul": "4,50,653",
+      "aug": "4,72,332",
+      "sep": "Rev +39.4%",
+      "yoy": "+23.9%",
+      "share": "24.7%"
+    },
+    {
+      "oem": "TVS MOTOR COMPANY",
+      "jun": "3,65,759",
+      "jul": "3,56,829",
+      "aug": "3,94,352",
       "sep": "Rev +39.4%",
       "yoy": "+23.9%",
       "share": "18.7%"
     },
     {
-      "oem": "BAJAJ AUTO",
-      "jun": "Tracked",
-      "jul": "Tracked",
-      "aug": "Tracked",
+      "oem": "BAJAJ AUTO LTD",
+      "jun": "2,98,781",
+      "jul": "2,52,297",
+      "aug": "2,41,853",
       "sep": "Rev +57.4%",
       "yoy": "+16.7%",
-      "share": "11.4%"
+      "share": "10.7%"
     },
     {
-      "oem": "MARUTI SUZUKI",
-      "jun": "Tracked",
-      "jul": "Tracked",
-      "aug": "Tracked",
+      "oem": "MARUTI SUZUKI INDIA",
+      "jun": "1,38,200",
+      "jul": "1,41,500",
+      "aug": "1,45,100",
       "sep": "Rev +26.0%",
       "yoy": "-14.6%",
       "share": "40.2%"
     },
     {
-      "oem": "M&M AUTO",
-      "jun": "Tracked",
-      "jul": "Tracked",
-      "aug": "Tracked",
+      "oem": "MAHINDRA & MAHINDRA",
+      "jun": "42,100",
+      "jul": "44,800",
+      "aug": "46,200",
       "sep": "Rev +25.6%",
       "yoy": "-6.2%",
       "share": "13.5%"
