@@ -1,0 +1,349 @@
+{
+  "lastUpdated": "28 Nov 2026, 09:59 AM IST",
+  "marketMood": {
+    "regime": "DULL",
+    "breadth200DMA": "62.5%",
+    "nifty3M": "+1.43%"
+  },
+  "sectors": [
+    {
+      "name": "Pharma - API & Formulations",
+      "ret": "+14.12%",
+      "today": "-0.63%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        103.5,
+        107.1,
+        110.6,
+        114.1
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "DIVISLAB",
+          "sym": "DIVISLAB",
+          "mcap": "306,882",
+          "price": "\u20b911,560.0",
+          "chg": "-0.61%"
+        },
+        {
+          "name": "IPCALAB",
+          "sym": "IPCALAB",
+          "mcap": "45,233",
+          "price": "\u20b91,782.9",
+          "chg": "-0.97%"
+        },
+        {
+          "name": "GRANULES",
+          "sym": "GRANULES",
+          "mcap": "22,519",
+          "price": "\u20b9825.55",
+          "chg": "-0.91%"
+        },
+        {
+          "name": "LAURUSLABS",
+          "sym": "LAURUSLABS",
+          "mcap": "135,316",
+          "price": "\u20b92,504.4",
+          "chg": "-0.02%"
+        }
+      ]
+    },
+    {
+      "name": "CNC Machines",
+      "ret": "+10.27%",
+      "today": "+1.23%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        102.6,
+        105.1,
+        107.7,
+        110.3
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "JYOTICNC",
+          "sym": "JYOTICNC",
+          "mcap": "24,076",
+          "price": "\u20b91,058.65",
+          "chg": "+0.79%"
+        },
+        {
+          "name": "MACPOWER",
+          "sym": "MACPOWER",
+          "mcap": "2,083",
+          "price": "\u20b92,082.2",
+          "chg": "+2.88%"
+        },
+        {
+          "name": "LOKESHMACH",
+          "sym": "LOKESHMACH",
+          "mcap": "780",
+          "price": "\u20b9357.95",
+          "chg": "+0.01%"
+        }
+      ]
+    },
+    {
+      "name": "Defence & Aerospace",
+      "ret": "+0.30%",
+      "today": "+3.54%",
+      "stocksCount": 4,
+      "data": [
+        100.0,
+        100.1,
+        100.2,
+        100.2,
+        100.3
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "BEL",
+          "sym": "BEL",
+          "mcap": "300,761",
+          "price": "\u20b9411.45",
+          "chg": "+1.72%"
+        },
+        {
+          "name": "HAL",
+          "sym": "HAL",
+          "mcap": "339,336",
+          "price": "\u20b95,074.0",
+          "chg": "+3.35%"
+        },
+        {
+          "name": "MAZDOCK",
+          "sym": "MAZDOCK",
+          "mcap": "76,239",
+          "price": "\u20b91,890.0",
+          "chg": "+4.02%"
+        },
+        {
+          "name": "UNIMECH",
+          "sym": "UNIMECH",
+          "mcap": "9,411",
+          "price": "\u20b91,848.9",
+          "chg": "+5.09%"
+        }
+      ]
+    },
+    {
+      "name": "EMS - Contract Manufacturing",
+      "ret": "-13.35%",
+      "today": "+1.89%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        96.7,
+        93.3,
+        90.0,
+        86.6
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "DIXON",
+          "sym": "DIXON",
+          "mcap": "80,366",
+          "price": "\u20b913,138.0",
+          "chg": "+3.30%"
+        },
+        {
+          "name": "KAYNES",
+          "sym": "KAYNES",
+          "mcap": "18,318",
+          "price": "\u20b92,725.0",
+          "chg": "+0.80%"
+        },
+        {
+          "name": "SYRMA",
+          "sym": "SYRMA",
+          "mcap": "28,932",
+          "price": "\u20b91,502.0",
+          "chg": "+1.56%"
+        }
+      ]
+    },
+    {
+      "name": "Energy - Transformers",
+      "ret": "-17.84%",
+      "today": "+1.41%",
+      "stocksCount": 3,
+      "data": [
+        100.0,
+        95.5,
+        91.1,
+        86.6,
+        82.2
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "VOLTAMP",
+          "sym": "VOLTAMP",
+          "mcap": "9,776",
+          "price": "\u20b99,663.0",
+          "chg": "+1.59%"
+        },
+        {
+          "name": "TARIL",
+          "sym": "TARIL",
+          "mcap": "8,750",
+          "price": "\u20b9291.5",
+          "chg": "-0.05%"
+        },
+        {
+          "name": "INDOTECH",
+          "sym": "INDOTECH",
+          "mcap": "2,522",
+          "price": "\u20b92,374.7",
+          "chg": "+2.69%"
+        }
+      ]
+    },
+    {
+      "name": "Chemicals - Amines",
+      "ret": "-25.27%",
+      "today": "+2.47%",
+      "stocksCount": 2,
+      "data": [
+        100.0,
+        93.7,
+        87.4,
+        81.0,
+        74.7
+      ],
+      "niftyCurve": [
+        100.0,
+        100.4,
+        100.7,
+        101.1,
+        101.4
+      ],
+      "stocks": [
+        {
+          "name": "ALKYLAMINE",
+          "sym": "ALKYLAMINE",
+          "mcap": "7,695",
+          "price": "\u20b91,504.5",
+          "chg": "+2.28%"
+        },
+        {
+          "name": "BALAMINES",
+          "sym": "BALAMINES",
+          "mcap": "5,808",
+          "price": "\u20b91,792.4",
+          "chg": "+2.66%"
+        }
+      ]
+    }
+  ],
+  "pead": [
+    {
+      "company": "KAYNES TECHNOLOGY IND LTD",
+      "score": 47,
+      "date": "28/11/2026",
+      "curPE": 70.3,
+      "fwdPE": 37.5,
+      "ret": "-30.89%",
+      "daily": "+0.80%"
+    },
+    {
+      "company": "CYIENT DLM LIMITED",
+      "score": 37,
+      "date": "28/11/2026",
+      "curPE": 72.8,
+      "fwdPE": 45.6,
+      "ret": "-3.86%",
+      "daily": "+2.41%"
+    },
+    {
+      "company": "BHARAT ELECTRONICS LTD",
+      "score": 22,
+      "date": "28/11/2026",
+      "curPE": 47.0,
+      "fwdPE": 36.8,
+      "ret": "-0.11%",
+      "daily": "+1.72%"
+    },
+    {
+      "company": "VOLTAMP TRANSFORMERS LTD",
+      "score": 21,
+      "date": "28/11/2026",
+      "curPE": 29.8,
+      "fwdPE": 23.6,
+      "ret": "-12.46%",
+      "daily": "+1.59%"
+    },
+    {
+      "company": "SUBEX LTD",
+      "score": 0,
+      "date": "28/11/2026",
+      "curPE": 25.9,
+      "fwdPE": 25.9,
+      "ret": "+5.63%",
+      "daily": "+2.57%"
+    },
+    {
+      "company": "DIXON TECHNO (INDIA) LTD",
+      "score": -5,
+      "date": "28/11/2026",
+      "curPE": 45.9,
+      "fwdPE": 48.0,
+      "ret": "-10.25%",
+      "daily": "+3.30%"
+    },
+    {
+      "company": "SHANTHI GEARS LTD",
+      "score": -96,
+      "date": "28/11/2026",
+      "curPE": 64.5,
+      "fwdPE": 126.4,
+      "ret": "-5.77%",
+      "daily": "-1.18%"
+    },
+    {
+      "company": "WHEELS INDIA LTD",
+      "score": -110,
+      "date": "28/11/2026",
+      "curPE": 27.5,
+      "fwdPE": 57.8,
+      "ret": "+39.14%",
+      "daily": "+2.13%"
+    }
+  ]
+}
