@@ -1,272 +1,409 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Techno-Funda Live Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    body { background-color: #0f172a; color: #f8fafc; font-family: system-ui, -apple-system, sans-serif; }
-    .card { background-color: #1e293b; border: 1px solid #334155; }
-    .badge-green { background-color: #064e3b; color: #34d399; }
-    .badge-red { background-color: #7f1d1d; color: #f87171; }
-    .badge-blue { background-color: #1e3a8a; color: #60a5fa; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financially Free | Techno-Funda & Wealth Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0b0f14; color: #e2e8f0; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f151c; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        .ff-card { background-color: #111822; border: 1px solid #1e293b; border-radius: 8px; }
+        .ff-card:hover { border-color: #2dd4bf55; }
+        .nav-item.active { background-color: #134e4a55; color: #2dd4bf; border-left: 3px solid #2dd4bf; }
+        .badge-green { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+        .badge-red { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+        .badge-yellow { background: #78350f; color: #fbbf24; border: 1px solid #d97706; }
+        .badge-blue { background: #1e3a8a; color: #60a5fa; border: 1px solid #2563eb; }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <header class="card p-4 flex justify-between items-center border-b border-slate-700">
-    <div class="flex items-center space-x-3">
-      <i class="fas fa-chart-line text-teal-400 text-2xl"></i>
-      <h1 class="text-xl font-bold tracking-wide">Techno-Funda Alpha Terminal</h1>
-    </div>
-    <div class="flex items-center space-x-4">
-      <div id="liveStatusBtn" class="text-xs text-slate-400 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
-        <i class="fas fa-circle text-emerald-400 mr-1 animate-pulse"></i> Live Data Syncing...
-      </div>
-    </div>
-  </header>
+<body class="flex h-screen overflow-hidden select-none">
 
-  <div class="flex-1 flex overflow-hidden">
-    <!-- Sidebar -->
-    <aside class="w-64 card border-r border-slate-700 p-4 space-y-6 flex flex-col">
-      <div>
-        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Market Mood</h2>
-        <div class="space-y-2">
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-slate-400">Regime:</span>
-            <span id="sidebar-regime" class="font-semibold text-teal-400">BULL</span>
-          </div>
-          <div class="flex justify-between items-center text-sm">
-            <span class="text-slate-400">Nifty 3M Return:</span>
-            <span id="sidebar-nifty" class="font-semibold text-emerald-400">+5.2%</span>
-          </div>
+    <aside class="w-64 bg-[#0d1219] border-r border-slate-800 flex flex-col justify-between shrink-0">
+        <div>
+            <div class="p-4 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-teal-500/20 border border-teal-400 flex items-center justify-center text-teal-400 font-bold text-lg">₹</div>
+                <div>
+                    <div class="font-bold text-white tracking-tight">Financially Free</div>
+                    <div class="text-[10px] text-teal-400 uppercase tracking-wider">Techno-Funda Suite</div>
+                </div>
+            </div>
+
+            <nav class="p-2 space-y-1 text-sm">
+                <div class="px-3 py-1.5 text-[11px] font-semibold text-slate-500 uppercase">Equity Research</div>
+                <button onclick="switchTab('sector')" id="nav-sector" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-chart-line w-4 text-teal-400"></i> Sector Rotation
+                </button>
+                <button onclick="switchTab('pead')" id="nav-pead" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-bolt w-4 text-amber-400"></i> PEAD Candidates
+                </button>
+                <button onclick="switchTab('orders')" id="nav-orders" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-file-invoice-dollar w-4 text-emerald-400"></i> Order Tracking
+                </button>
+                <button onclick="switchTab('mood')" id="nav-mood" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-tachometer-alt w-4 text-rose-400"></i> Market Mood
+                </button>
+                <button onclick="switchTab('master')" id="nav-master" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-table w-4 text-blue-400"></i> FF Master Tracker
+                </button>
+                <button onclick="switchTab('vahan')" id="nav-vahan" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-car w-4 text-purple-400"></i> Vahan Dashboard
+                </button>
+
+                <div class="px-3 pt-4 pb-1.5 text-[11px] font-semibold text-slate-500 uppercase">Wealth & Mutual Funds</div>
+                <button onclick="switchTab('mf')" id="nav-mf" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-filter w-4 text-teal-400"></i> MF Screener & Goals
+                </button>
+            </nav>
         </div>
-      </div>
 
-      <div class="flex-1">
-        <h2 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Quick Navigation</h2>
-        <nav class="space-y-1">
-          <button onclick="showTab('sectors')" class="w-full flex items-center space-x-2 px-3 py-2 rounded text-sm hover:bg-slate-800 text-slate-200">
-            <i class="fas fa-layer-group text-teal-400"></i><span>Sectors & Rotation</span>
-          </button>
-          <button onclick="showTab('pead')" class="w-full flex items-center space-x-2 px-3 py-2 rounded text-sm hover:bg-slate-800 text-slate-200">
-            <i class="fas fa-bolt text-amber-400"></i><span>PEAD Momentum</span>
-          </button>
-          <button onclick="showTab('orders')" class="w-full flex items-center space-x-2 px-3 py-2 rounded text-sm hover:bg-slate-800 text-slate-200">
-            <i class="fas fa-file-contract text-blue-400"></i><span>Order Announcements</span>
-          </button>
-          <button onclick="showTab('vahan')" class="w-full flex items-center space-x-2 px-3 py-2 rounded text-sm hover:bg-slate-800 text-slate-200">
-            <i class="fas fa-truck-monster text-purple-400"></i><span>Vahan Auto Sales</span>
-          </button>
-        </nav>
-      </div>
-
-      <div class="pt-4 border-t border-slate-700">
-        <input type="text" id="globalSearch" placeholder="Search symbol or sector..." onkeyup="filterActiveView()" class="w-full bg-slate-900 border border-slate-700 rounded px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-teal-500">
-      </div>
+        <div class="p-3 border-t border-slate-800">
+            <div class="ff-card p-3 bg-slate-900/80">
+                <div class="flex items-center justify-between text-xs mb-1">
+                    <span class="text-slate-400">Market Regime</span>
+                    <span id="sidebar-regime" class="badge-yellow px-1.5 py-0.5 rounded text-[10px] font-semibold">DULL</span>
+                </div>
+                <div class="text-[11px] text-slate-400">NIFTY 500 3M: <span id="sidebar-nifty" class="text-teal-400 font-semibold">+1.43%</span></div>
+            </div>
+        </div>
     </aside>
 
-    <!-- Main Content -->
-    <main class="flex-1 overflow-y-auto p-6 space-y-6">
-      
-      <!-- SECTORS TAB -->
-      <section id="tab-sectors" class="tab-content space-y-6">
-        <div class="flex justify-between items-center">
-          <h2 class="text-lg font-bold">Sector Rotation & Top Performing Stocks</h2>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sectors-grid">
-          <!-- Populated by JS -->
-        </div>
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <header class="h-14 bg-[#0d1219] border-b border-slate-800 px-6 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-4">
+                <h1 id="page-title" class="text-lg font-semibold text-white">Sector Rotation Tool</h1>
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-teal-400 border border-slate-700">Live NSE Feed</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-2.5 text-slate-500 text-xs"></i>
+                    <input type="text" id="globalSearch" onkeyup="filterActiveView()" placeholder="Search stock, sector, fund..." class="bg-slate-900 border border-slate-700 rounded-md pl-8 pr-3 py-1.5 text-xs text-white focus:outline-none focus:border-teal-500 w-64">
+                </div>
+                <button id="liveStatusBtn" onclick="loadLiveData()" class="bg-teal-600 hover:bg-teal-500 text-white text-xs font-medium px-3 py-1.5 rounded-md transition">
+                    <i class="fas fa-sync-alt mr-1"></i> Sync Live
+                </button>
+            </div>
+        </header>
 
-        <!-- Sector Detail Modal / Drawer -->
-        <div id="sector-detail" class="card p-4 rounded-lg hidden space-y-4">
-          <h3 class="font-bold text-teal-400" id="detail-sector-name">Sector Detail</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-xs text-left text-slate-300">
-              <thead class="bg-slate-800 text-slate-400 uppercase">
-                <tr>
-                  <th class="p-2">Stock</th>
-                  <th class="p-2">Symbol</th>
-                  <th class="p-2">MCap (Cr)</th>
-                  <th class="p-2">Price</th>
-                  <th class="p-2">1D Change</th>
-                </tr>
-              </thead>
-              <tbody id="detail-sector-stocks"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        <div class="flex-1 overflow-y-auto p-6 space-y-6">
 
-      <!-- PEAD TAB -->
-      <section id="tab-pead" class="tab-content space-y-6 hidden">
-        <div class="flex justify-between items-center">
-          <h2 class="text-lg font-bold">Post Earnings Announcement Drift (PEAD) Track</h2>
-          <button onclick="sortPEAD()" class="text-xs bg-slate-800 border border-slate-700 px-3 py-1 rounded hover:bg-slate-700">Sort by Score</button>
-        </div>
-        <div class="card rounded-lg overflow-hidden">
-          <table class="w-full text-xs text-left text-slate-300">
-            <thead class="bg-slate-800 text-slate-400 uppercase">
-              <tr>
-                <th class="p-3">Company</th>
-                <th class="p-3">Score</th>
-                <th class="p-3">Result Date</th>
-                <th class="p-3">Current PE</th>
-                <th class="p-3">Forward PE</th>
-                <th class="p-3">3M Return</th>
-                <th class="p-3">1D Change</th>
-              </tr>
-            </thead>
-            <tbody id="pead-table-body"></tbody>
-          </table>
-        </div>
-      </section>
+            <!-- 1. SECTOR ROTATION VIEW -->
+            <section id="view-sector" class="space-y-4">
+                <div class="ff-card p-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-slate-400">Click any sector card below to inspect constituent stocks vs NIFTY 500</div>
+                    <div class="flex items-center gap-3 text-xs">
+                        <label class="flex items-center gap-1.5 cursor-pointer">
+                            <input type="checkbox" id="filterOutperform" onchange="renderSectors()" class="accent-teal-500">
+                            <span>Beating NIFTY 500 Only</span>
+                        </label>
+                    </div>
+                </div>
 
-      <!-- ORDERS TAB -->
-      <section id="tab-orders" class="tab-content space-y-6 hidden">
-        <div class="flex justify-between items-center">
-          <h2 class="text-lg font-bold">Live BSE/NSE Order Announcement Tracker</h2>
-        </div>
-        <div class="card rounded-lg overflow-hidden">
-          <table class="w-full text-xs text-left text-slate-300">
-            <thead class="bg-slate-800 text-slate-400 uppercase">
-              <tr>
-                <th class="p-3">Company</th>
-                <th class="p-3">Client / Project</th>
-                <th class="p-3">Date</th>
-                <th class="p-3">Order Value</th>
-                <th class="p-3">Duration</th>
-                <th class="p-3">Ann. Value</th>
-                <th class="p-3">Impact/Pct</th>
-                <th class="p-3">Source</th>
-              </tr>
-            </thead>
-            <tbody id="orders-table-body"></tbody>
-          </table>
-        </div>
-      </section>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="sector-grid"></div>
 
-      <!-- VAHAN TAB -->
-      <section id="tab-vahan" class="tab-content space-y-6 hidden">
-        <div class="flex justify-between items-center">
-          <h2 class="text-lg font-bold">Vahan Auto OEM Sales Registration</h2>
-        </div>
-        <div class="card rounded-lg overflow-hidden">
-          <table class="w-full text-xs text-left text-slate-300">
-            <thead class="bg-slate-800 text-slate-400 uppercase">
-              <tr>
-                <th class="p-3">OEM Name</th>
-                <th class="p-3">Jun</th>
-                <th class="p-3">Jul</th>
-                <th class="p-3">Aug</th>
-                <th class="p-3">Sep</th>
-                <th class="p-3">YoY</th>
-                <th class="p-3">Market Share</th>
-              </tr>
-            </thead>
-            <tbody id="vahan-table-body"></tbody>
-          </table>
-        </div>
-      </section>
+                <div id="sector-detail" class="hidden ff-card p-5 border-teal-500/50">
+                    <div class="flex justify-between items-center mb-4">
+                        <div>
+                            <h3 id="detail-sector-name" class="text-base font-bold text-teal-400"></h3>
+                            <p class="text-xs text-slate-400">Constituent Stocks Live Prices & Daily Change</p>
+                        </div>
+                        <button onclick="document.getElementById('sector-detail').classList.add('hidden')" class="text-slate-400 hover:text-white"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="border-b border-slate-800 text-slate-400">
+                                <tr><th class="py-2">Stock Name</th><th>Symbol</th><th>MCap (Cr)</th><th>Live Price</th><th>Today %</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="detail-sector-stocks" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
+            <!-- 2. PEAD CANDIDATES VIEW -->
+            <section id="view-pead" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-semibold text-sm text-white">PEAD Candidates Dashboard (Live PE Compression & Earnings Drift)</h3>
+                        <button onclick="sortPEAD()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded text-teal-400">Sort by Score ↓</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/70 text-slate-400 border-b border-slate-800">
+                                <tr><th class="p-3">Company</th><th class="p-3">PEAD Score %</th><th class="p-3">Updated</th><th class="p-3">Current PE</th><th class="p-3">Forward PE</th><th class="p-3">3M Return %</th><th class="p-3">Daily Ret %</th></tr>
+                            </thead>
+                            <tbody id="pead-table-body" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ORDER TRACKING VIEW -->
+            <section id="view-orders" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-semibold text-sm text-white">Order Tracker Dashboard (Live NSE/BSE Order Announcements)</h3>
+                        <span class="badge-green px-2 py-0.5 rounded text-xs">Auto-Parsed Filings</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-slate-900/70 text-slate-400 border-b border-slate-800">
+                                <tr><th class="p-3">Company</th><th class="p-3">Order Headline / Client</th><th class="p-3">Date</th><th class="p-3">Contract Value</th><th class="p-3">Duration</th><th class="p-3">Annual Value</th><th class="p-3">Impact / Source</th><th class="p-3">Exchange</th></tr>
+                            </thead>
+                            <tbody id="orders-table-body" class="divide-y divide-slate-800/60"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. MARKET MOOD & LIQUIDITY VIEW -->
+            <section id="view-mood" class="hidden space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div class="ff-card p-5 flex flex-col items-center justify-center text-center">
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-3">Broader Market Regime Signal</div>
+                        <div class="flex gap-4 my-2">
+                            <div id="light-bear" class="w-12 h-12 rounded-full bg-red-950 border-2 border-red-800 flex items-center justify-center opacity-40"><span class="text-[10px]">BEAR</span></div>
+                            <div id="light-dull" class="w-12 h-12 rounded-full bg-amber-500/20 border-2 border-amber-400 shadow-[0_0_20px_#f59e0b55] flex items-center justify-center text-amber-300 font-bold"><span class="text-[10px]">DULL</span></div>
+                            <div id="light-bull" class="w-12 h-12 rounded-full bg-emerald-950 border-2 border-emerald-800 flex items-center justify-center opacity-40"><span class="text-[10px]">BULL</span></div>
+                        </div>
+                        <div id="mood-headline" class="text-lg font-bold text-amber-400 mt-2">REGIME: DULL / SELECTIVE</div>
+                        <p class="text-xs text-slate-400 mt-1">Focus on high-order-book & PEAD leaders.</p>
+                    </div>
+
+                    <div class="ff-card p-5 lg:col-span-2">
+                        <h3 class="text-sm font-semibold text-white mb-3">Live Market Breadth & Benchmark</h3>
+                        <div class="grid grid-cols-3 gap-3 text-center mb-4">
+                            <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                                <div class="text-xs text-slate-400">% Above 200 DMA</div>
+                                <div id="mood-breadth" class="text-xl font-bold text-teal-400 mt-1">54.8%</div>
+                            </div>
+                            <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                                <div class="text-xs text-slate-400">NIFTY 500 3M</div>
+                                <div id="mood-nifty" class="text-xl font-bold text-amber-400 mt-1">+1.43%</div>
+                            </div>
+                            <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                                <div class="text-xs text-slate-400">52W High vs Low</div>
+                                <div class="text-xl font-bold text-emerald-400 mt-1">68 / 24</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-400"><span class="text-teal-400 font-semibold">Rule:</span> Green Light = Aggressive Allocation | Yellow Light = Selective Techno-Funda | Red Light = Capital Preservation.</div>
+                    </div>
+                </div>
+
+                <div class="ff-card p-5">
+                    <h3 class="text-sm font-semibold text-white mb-4">Total Monthly Traded Volume in NIFTY 500 (₹ Lakh Crores)</h3>
+                    <div class="h-64"><canvas id="liquidityChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- 5. FF MASTER TRACKER VIEW -->
+            <section id="view-master" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-slate-800">
+                        <h3 class="font-semibold text-sm text-white">FF Master Tracker — Management Guidance vs Actual Execution</h3>
+                    </div>
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900/70 text-slate-400 border-b border-slate-800">
+                            <tr><th class="p-3">Company / Price</th><th class="p-3">Key Triggers & Guidance</th><th class="p-3">Q1 Actual</th><th class="p-3">Q2 Actual</th><th class="p-3">Status</th><th class="p-3">Valuation Range</th></tr>
+                        </thead>
+                        <tbody id="master-table-body" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 6. VAHAN DASHBOARD VIEW -->
+            <section id="view-vahan" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="font-semibold text-sm text-white">Vahan Auto OEM Production & Revenue Growth</h3>
+                        <span class="text-xs text-slate-400">Live Auto OEM Feed</span>
+                    </div>
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900/70 text-slate-400 border-b border-slate-800">
+                            <tr><th class="p-3">OEM Manufacturer</th><th class="p-3">Jun</th><th class="p-3">Jul</th><th class="p-3">Aug</th><th class="p-3">Latest Rev Trend</th><th class="p-3">1Y Return %</th><th class="p-3">Market Share</th></tr>
+                        </thead>
+                        <tbody id="vahan-table-body" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 7. MUTUAL FUND SCREENER & GOAL PLANNER VIEW -->
+            <section id="view-mf" class="hidden space-y-6">
+                <div class="ff-card p-5">
+                    <h3 class="text-sm font-semibold text-white mb-1">Interactive Goal Bucket Allocator</h3>
+                    <p class="text-xs text-slate-400 mb-4">Prioritized life goals SIP allocation</p>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-slate-900 p-3 rounded border border-teal-500/40">
+                            <div class="flex justify-between text-xs"><span class="text-teal-400 font-semibold">1. Emergency Fund</span><span>100%</span></div>
+                            <div class="text-lg font-bold text-white mt-1">₹15.0 L</div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded mt-2"><div class="bg-teal-400 h-1.5 rounded w-full"></div></div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                            <div class="flex justify-between text-xs"><span class="text-amber-400 font-semibold">2. Child Education</span><span>₹25k/m</span></div>
+                            <div class="text-lg font-bold text-white mt-1">₹1.62 Cr</div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded mt-2"><div class="bg-amber-400 h-1.5 rounded w-3/5"></div></div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                            <div class="flex justify-between text-xs"><span class="text-blue-400 font-semibold">3. Dream Home</span><span>₹40k/m</span></div>
+                            <div class="text-lg font-bold text-white mt-1">₹3.20 Cr</div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded mt-2"><div class="bg-blue-400 h-1.5 rounded w-2/5"></div></div>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded border border-slate-800">
+                            <div class="flex justify-between text-xs"><span class="text-purple-400 font-semibold">4. Financial Freedom</span><span>₹60k/m</span></div>
+                            <div class="text-lg font-bold text-white mt-1">₹8.50 Cr</div>
+                            <div class="w-full bg-slate-800 h-1.5 rounded mt-2"><div class="bg-purple-400 h-1.5 rounded w-1/3"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                        <h3 class="text-sm font-semibold text-white">Proprietary Mutual Fund Screener (Rolling Consistency & Manager Tenure)</h3>
+                        <select id="mfTagFilter" onchange="renderMF()" class="bg-slate-900 border border-slate-700 rounded px-2.5 py-1 text-xs text-slate-300">
+                            <option value="ALL">All Tags</option>
+                            <option value="Consistent">Consistent</option>
+                            <option value="Outperformer">Outperformer</option>
+                        </select>
+                    </div>
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-900/70 text-slate-400 border-b border-slate-800">
+                            <tr><th class="p-3">Fund Name</th><th class="p-3">Category</th><th class="p-3">1Y</th><th class="p-3">3Y CAGR</th><th class="p-3">5Y CAGR</th><th class="p-3">Max DD</th><th class="p-3">Mgr Tenure</th><th class="p-3">FF Rating</th></tr>
+                        </thead>
+                        <tbody id="mf-table-body" class="divide-y divide-slate-800/60"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
     </main>
-  </div>
 
-  <script>
-    let sectorData = [
-      { name: "Energy - Transformers", ret: "+42.5%", today: "+1.8%", stocksCount: 4, stocks: [{ name: "Voltamp", sym: "VOLTAMP", mcap: "12,400", price: "₹11,200", chg: "+2.1%" }] },
-      { name: "Defence & Aerospace", ret: "+38.1%", today: "+0.9%", stocksCount: 4, stocks: [{ name: "BEL", sym: "BEL", mcap: "210,000", price: "₹290", chg: "+0.5%" }] }
-    ];
+    <script>
+        const sectorData = [
+            { name: "Energy - Transformers", ret: "+54.68%", today: "+0.25%", stocksCount: 4, data: [100, 112, 128, 141, 155], stocks: [{ name: "Voltamp Transformers", sym: "VOLTAMP", mcap: "11,474", price: "₹11,080", chg: "+2.41%" }] }
+        ];
+        const peadData = [
+            { company: "Wheels India", score: 24, date: "27/07/2026", curPE: 31.5, fwdPE: 23.5, ret: "+41.18%", daily: "+20.00%" }
+        ];
+        const orderData = [
+            { company: "GRV Infra Projects Ltd", client: "NHAI Highway EPC Award", date: "02 Aug 2026", val: "₹2,666.1 Cr", dur: "24m", annVal: "₹1,333 Cr", pct: "205.2%", rev: "₹649.5 Cr" },
+            { company: "MTAR Technologies Ltd", client: "Clean Energy Order", date: "17 Jun 2026", val: "₹550.6 Cr", dur: "12m", annVal: "₹550.6 Cr", pct: "61.6%", rev: "₹893.3 Cr" }
+        ];
+        const masterData = [
+            { company: "CDSL", price: "₹1,542.6", pe: "47.31", trigger: "Demat account additions & transaction volume growth", q1: "Beat (+22% YoY)", q2: "Beat (+26% YoY)", status: "Beat", bear: "₹1,200", bull: "₹1,850" },
+            { company: "GARWARE HI-TECH", price: "₹3,964.5", pe: "41.39", trigger: "PPF & Sun Control film capacity doubling", q1: "In-Line (+18%)", q2: "Beat (Margin 21%)", status: "Beat", bear: "₹3,100", bull: "₹4,600" },
+            { company: "KPIT TECH", price: "₹1,411.0", pe: "55.9", trigger: "EV software & SDV pipeline; 18-22% CC growth guidance", q1: "Beat (+20% CC)", q2: "Neutral (Slow EU)", status: "Neutral", bear: "₹1,250", bull: "₹1,750" }
+        ];
+        const vahanData = [
+            { oem: "HERO MOTOCORP", jun: "4,42,040", jul: "4,49,540", aug: "4,13,388", sep: "3,95,284", yoy: "+6.4%", share: "28.8%" },
+            { oem: "TVS MOTOR", jun: "3,65,759", jul: "3,56,829", aug: "3,94,352", sep: "3,82,912", yoy: "+18.4%", share: "18.7%" }
+        ];
+        const mfData = [
+            { name: "Parag Parikh Flexi Cap Fund", cat: "Flexi Cap", y1: "24.8%", y3: "19.2%", y5: "21.4%", dd: "-18.2%", tenure: 11.4, tag: "Consistent" },
+            { name: "Motilal Oswal Midcap Fund", cat: "Mid Cap", y1: "31.2%", y3: "24.7%", y5: "23.8%", dd: "-25.1%", tenure: 6.2, tag: "Outperformer" },
+            { name: "Nippon India Small Cap Fund", cat: "Small Cap", y1: "28.4%", y3: "23.1%", y5: "26.5%", dd: "-30.5%", tenure: 13.6, tag: "Consistent" },
+            { name: "HDFC Balanced Advantage Fund", cat: "Hybrid", y1: "19.5%", y3: "17.8%", y5: "18.9%", dd: "-14.8%", tenure: 4.5, tag: "Outperformer" }
+        ];
 
-    let peadData = [
-      { company: "Wheels India", score: 85, date: "24/10/2024", curPE: 28.4, fwdPE: 19.2, ret: "+18.2%", daily: "+3.4%" },
-      { company: "Cyient DLM", score: 79, date: "18/10/2024", curPE: 45.1, fwdPE: 31.0, ret: "+12.5%", daily: "-0.8%" }
-    ];
-
-    let orderData = [
-      { company: "GRV Infra Projects", client: "NHAI Highway EPC Award", date: "28 Nov 2024", val: "₹2,666.1 Cr", dur: "24m", annVal: "₹1,333 Cr", pct: "205.2%", rev: "₹649.5 Cr" },
-      { company: "MTAR Technologies", client: "Clean Energy Fuel Cell Order", date: "27 Nov 2024", val: "₹550.6 Cr", dur: "12m", annVal: "₹550.6 Cr", pct: "61.6%", rev: "₹893.3 Cr" }
-    ];
-
-    let vahanData = [
-      { oem: "HERO MOTOCORP", jun: "382,410", jul: "395,120", aug: "410,230", sep: "425,890", yoy: "+11.4%", share: "28.8%" },
-      { oem: "TVS MOTOR", jun: "245,100", jul: "258,900", aug: "270,400", sep: "285,100", yoy: "+16.2%", share: "18.7%" }
-    ];
-
-    function showTab(tabName) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-    }
-
-    function renderSectors() {
-      const grid = document.getElementById('sectors-grid');
-      grid.innerHTML = sectorData.map(s => `
-        <div class="card p-4 rounded-lg cursor-pointer hover:border-teal-500 transition" onclick="showSectorDetail('${s.name}')">
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="font-bold text-sm text-slate-100">${s.name}</h3>
-            <span class="badge-green px-2 py-0.5 rounded text-xs font-bold">${s.ret}</span>
-          </div>
-          <div class="text-xs text-slate-400 flex justify-between items-center">
-            <span>Stocks: ${s.stocksCount}</span>
-            <span class="text-emerald-400 font-semibold">Today: ${s.today}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function showSectorDetail(secName) {
-      const sec = sectorData.find(s => s.name === secName);
-      if (!sec) return;
-      const panel = document.getElementById('sector-detail');
-      document.getElementById('detail-sector-name').innerText = `${sec.name} (${sec.ret})`;
-      document.getElementById('detail-sector-stocks').innerHTML = sec.stocks.map(s => `<tr class="hover:bg-slate-800"><td class="p-2 font-semibold text-white">${s.name}</td><td class="p-2 text-slate-400">${s.sym}</td><td class="p-2">${s.mcap}</td><td class="p-2">${s.price}</td><td class="p-2 text-emerald-400">${s.chg}</td></tr>`).join('');
-      panel.classList.remove('hidden');
-    }
-
-    let peadAsc = false;
-    function renderPEAD() {
-      document.getElementById('pead-table-body').innerHTML = peadData.map(p => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${p.company}</td><td class="p-3"><span class="badge-blue px-2 py-0.5 rounded font-bold">${p.score}</span></td><td class="p-3 text-slate-400">${p.date}</td><td class="p-3">${p.curPE}</td><td class="p-3 text-emerald-400 font-semibold">${p.fwdPE}</td><td class="p-3 text-teal-300">${p.ret}</td><td class="p-3">${p.daily}</td></tr>`).join('');
-    }
-
-    function sortPEAD() { peadAsc = !peadAsc; peadData.sort((a, b) => peadAsc ? a.score - b.score : b.score - a.score); renderPEAD(); }
-
-    function renderOrders() {
-      document.getElementById('orders-table-body').innerHTML = orderData.map(o => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-medium text-teal-400">${o.company}</td><td class="p-3">${o.client}</td><td class="p-3 text-slate-400">${o.date}</td><td class="p-3 font-semibold text-white">${o.val}</td><td class="p-3">${o.dur}</td><td class="p-3 text-emerald-300">${o.annVal}</td><td class="p-3"><span class="badge-green px-2 py-0.5 rounded font-bold">${o.pct}</span></td><td class="p-3 text-slate-400">${o.rev}</td></tr>`).join('');
-    }
-
-    function renderVahan() {
-      document.getElementById('vahan-table-body').innerHTML = vahanData.map(v => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${v.oem}</td><td class="p-3 text-slate-400">${v.jun}</td><td class="p-3 text-slate-400">${v.jul}</td><td class="p-3 text-slate-400">${v.aug}</td><td class="p-3 font-medium text-teal-300">${v.sep}</td><td class="p-3 text-emerald-400 font-semibold">${v.yoy}</td><td class="p-3 text-slate-300">${v.share}</td></tr>`).join('');
-    }
-
-    function filterActiveView() {
-      const q = document.getElementById('globalSearch').value.toLowerCase();
-      document.querySelectorAll('tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none');
-    }
-
-    async function loadLiveData() {
-      try {
-        const res = await fetch('./data.json?t=' + Date.now());
-        if (!res.ok) return;
-        const live = await res.json();
-        if (live.sectors?.length) { sectorData.length = 0; sectorData.push(...live.sectors); renderSectors(); }
-        if (live.pead?.length) { peadData.length = 0; peadData.push(...live.pead); renderPEAD(); }
-        if (live.orders?.length) { orderData.length = 0; orderData.push(...live.orders); renderOrders(); }
-        if (live.vahan?.length) { vahanData.length = 0; vahanData.push(...live.vahan); renderVahan(); }
-
-        if (live.marketMood) {
-          document.getElementById('sidebar-regime').innerText = live.marketMood.regime;
-          document.getElementById('sidebar-nifty').innerText = live.marketMood.nifty3M;
+        const titles = { sector: "Sector Rotation Tool", pead: "PEAD Candidates Dashboard", orders: "Order Tracker Dashboard", mood: "Market Mood & NIFTY 500 Liquidity", master: "FF Master Tracker", vahan: "Vahan Auto Production Dashboard", mf: "Mutual Fund Screener & Goal Planner" };
+        function switchTab(tab) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('view-' + tab).classList.remove('hidden');
+            document.getElementById('nav-' + tab).classList.add('active');
+            document.getElementById('page-title').innerText = titles[tab];
+            if (tab === 'mood') renderLiquidityChart();
         }
-        if (live.lastUpdated) {
-          document.getElementById('liveStatusBtn').innerHTML = `<i class="fas fa-circle text-emerald-300 mr-1"></i> Live: ${live.lastUpdated}`;
-        }
-      } catch (e) { console.log(e); }
-    }
 
-    renderSectors(); renderPEAD(); renderOrders(); renderVahan();
-    window.addEventListener('DOMContentLoaded', loadLiveData);
-  </script>
+        let sectorCharts = [];
+        function renderSectors() {
+            const grid = document.getElementById('sector-grid');
+            const onlyBeat = document.getElementById('filterOutperform')?.checked;
+            grid.innerHTML = '';
+            sectorCharts.forEach(c => c.destroy());
+            sectorCharts = [];
+            sectorData.filter(s => !onlyBeat || parseFloat(s.ret) > 0).forEach((sec, idx) => {
+                const isPos = !sec.ret.startsWith('-');
+                const card = document.createElement('div');
+                card.className = 'ff-card p-4 cursor-pointer transition';
+                card.onclick = () => showSectorDetail(sec);
+                card.innerHTML = `<div class="flex justify-between items-start mb-2"><div><div class="font-semibold text-sm text-white">${sec.name}</div><div class="text-[11px] text-slate-400">${sec.stocksCount} stocks</div></div><div class="text-right"><div class="font-bold text-sm ${isPos ? 'text-emerald-400' : 'text-rose-400'}">${sec.ret}</div><div class="text-[11px] ${sec.today.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">Today ${sec.today}</div></div></div><div class="h-28"><canvas id="secChart-${idx}"></canvas></div>`;
+                grid.appendChild(card);
+                const ctx = document.getElementById(`secChart-${idx}`).getContext('2d');
+                sectorCharts.push(new Chart(ctx, { type: 'line', data: { labels: ['P1', 'P2', 'P3', 'P4', 'Now'], datasets: [{ data: sec.data, borderColor: isPos ? '#34d399' : '#f87171', borderWidth: 2, tension: 0.3, pointRadius: 0 }, { data: sec.niftyCurve || [100, 100.5, 101, 101.2, 101.4], borderColor: '#64748b', borderDash: [3,3], borderWidth: 1.5, pointRadius: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { display: false }, y: { grid: { color: '#1e293b' }, ticks: { color: '#64748b', font: { size: 9 } } } } } }));
+            });
+        }
+
+        function showSectorDetail(sec) {
+            const panel = document.getElementById('sector-detail');
+            document.getElementById('detail-sector-name').innerText = `${sec.name} (${sec.ret})`;
+            document.getElementById('detail-sector-stocks').innerHTML = sec.stocks.map(s => `<tr class="hover:bg-slate-800/40"><td class="py-2.5 font-medium text-white">${s.name}</td><td class="text-teal-400">${s.sym}</td><td>₹${s.mcap} Cr</td><td>${s.price}</td><td class="${s.chg.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'} font-semibold">${s.chg}</td><td><span class="badge-green px-2 py-0.5 rounded text-[10px]">Live NSE</span></td></tr>`).join('');
+            panel.classList.remove('hidden');
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        let peadAsc = false;
+        function renderPEAD() {
+            document.getElementById('pead-table-body').innerHTML = peadData.map(p => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-medium text-teal-400">${p.company}</td><td class="p-3 font-bold ${p.score > 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.score}</td><td class="p-3 text-slate-400">${p.date}</td><td class="p-3 text-rose-300">${p.curPE}</td><td class="p-3 text-emerald-300 font-semibold">${p.fwdPE}</td><td class="p-3 ${p.ret.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'} font-semibold">${p.ret}</td><td class="p-3 ${p.daily.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.daily}</td></tr>`).join('');
+        }
+        function sortPEAD() { peadAsc = !peadAsc; peadData.sort((a, b) => peadAsc ? a.score - b.score : b.score - a.score); renderPEAD(); }
+
+        function renderOrders() {
+            document.getElementById('orders-table-body').innerHTML = orderData.map(o => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-medium text-teal-400">${o.company}</td><td class="p-3">${o.client}</td><td class="p-3 text-slate-400">${o.date}</td><td class="p-3 font-semibold text-white">${o.val}</td><td class="p-3">${o.dur}</td><td class="p-3 text-emerald-300">${o.annVal}</td><td class="p-3"><span class="badge-green px-2 py-0.5 rounded font-bold">${o.pct}</span></td><td class="p-3 text-slate-400">${o.rev}</td></tr>`).join('');
+        }
+
+        let liqChart = null;
+        function renderLiquidityChart() {
+            if (liqChart) liqChart.destroy();
+            liqChart = new Chart(document.getElementById('liquidityChart').getContext('2d'), { type: 'line', data: { labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'], datasets: [{ label: 'Monthly Traded Vol (₹L Cr)', data: [1.4, 2.2, 1.9, 2.8, 4.9, 3.4, 3.8], borderColor: '#22c55e', fill: true, backgroundColor: '#22c55e22' }, { label: '12M Moving Avg', data: [1.1, 1.8, 1.95, 2.3, 3.7, 3.5, 3.6], borderColor: '#ef4444', borderWidth: 2 }] }, options: { responsive: true, maintainAspectRatio: false } });
+        }
+
+        function renderMaster() {
+            document.getElementById('master-table-body').innerHTML = masterData.map(m => `<tr class="hover:bg-slate-800/40"><td class="p-3"><div class="font-bold text-white">${m.company}</div><div class="text-slate-400">${m.price} | PE: ${m.pe}</div></td><td class="p-3">${m.trigger}</td><td class="p-3 text-emerald-400">${m.q1}</td><td class="p-3 text-emerald-400">${m.q2}</td><td class="p-3"><span class="${m.status === 'Beat' ? 'badge-green' : 'badge-yellow'} px-2 py-0.5 rounded">${m.status}</span></td><td class="p-3">${m.bear} — <span class="text-teal-400 font-semibold">${m.bull}</span></td></tr>`).join('');
+        }
+
+        function renderVahan() {
+            document.getElementById('vahan-table-body').innerHTML = vahanData.map(v => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${v.oem}</td><td class="p-3">${v.jun}</td><td class="p-3">${v.jul}</td><td class="p-3">${v.aug}</td><td class="p-3">${v.sep}</td><td class="p-3 text-emerald-400 font-bold">${v.yoy}</td><td class="p-3 text-teal-400">${v.share}</td></tr>`).join('');
+        }
+
+        function renderMF() {
+            const tag = document.getElementById('mfTagFilter')?.value || 'ALL';
+            document.getElementById('mf-table-body').innerHTML = mfData.filter(f => tag === 'ALL' || f.tag === tag).map(f => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${f.name}</td><td class="p-3">${f.cat}</td><td class="p-3 text-emerald-400">${f.y1}</td><td class="p-3 text-emerald-400">${f.y3}</td><td class="p-3 text-emerald-400">${f.y5}</td><td class="p-3 text-rose-400">${f.dd}</td><td class="p-3">${f.tenure} yrs</td><td class="p-3"><span class="${f.tag === 'Consistent' ? 'badge-green' : 'badge-blue'} px-2 py-0.5 rounded">${f.tag}</span></td></tr>`).join('');
+        }
+
+        function filterActiveView() {
+            const q = document.getElementById('globalSearch').value.toLowerCase();
+            document.querySelectorAll('tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none');
+        }
+
+        async function loadLiveData() {
+            try {
+                const res = await fetch('./data.json?t=' + Date.now());
+                if (!res.ok) return;
+                const live = await res.json();
+                if (live.sectors?.length) { sectorData.length = 0; sectorData.push(...live.sectors); renderSectors(); }
+                if (live.pead?.length) { peadData.length = 0; peadData.push(...live.pead); renderPEAD(); }
+                if (live.orders?.length) { orderData.length = 0; orderData.push(...live.orders); renderOrders(); }
+                if (live.vahan?.length) { vahanData.length = 0; vahanData.push(...live.vahan); renderVahan(); }
+                if (live.marketMood) {
+                    document.getElementById('sidebar-regime').innerText = live.marketMood.regime;
+                    document.getElementById('sidebar-nifty').innerText = live.marketMood.nifty3M;
+                    document.getElementById('mood-breadth').innerText = live.marketMood.breadth200DMA;
+                    document.getElementById('mood-nifty').innerText = live.marketMood.nifty3M;
+                    document.getElementById('mood-headline').innerText = 'REGIME: ' + live.marketMood.regime;
+                }
+                if (live.lastUpdated) {
+                    document.getElementById('liveStatusBtn').innerHTML = `<i class="fas fa-circle text-emerald-300 mr-1"></i> Live: ${live.lastUpdated}`;
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        renderSectors(); renderPEAD(); renderOrders(); renderMaster(); renderVahan(); renderMF();
+        window.addEventListener('DOMContentLoaded', loadLiveData);
+    </script>
 </body>
 </html>
