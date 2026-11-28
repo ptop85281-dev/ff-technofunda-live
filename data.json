@@ -1,8 +1,8 @@
 {
-  "lastUpdated": "28 Nov 2026, 09:59 AM IST",
+  "lastUpdated": "28 Nov 2026, 10:29 AM IST",
   "marketMood": {
     "regime": "DULL",
-    "breadth200DMA": "62.5%",
+    "breadth200DMA": "50.0%",
     "nifty3M": "+1.43%"
   },
   "sectors": [
@@ -274,6 +274,15 @@
   ],
   "pead": [
     {
+      "company": "MTAR TECHNOLOGIES LIMITED",
+      "score": 61,
+      "date": "28/11/2026",
+      "curPE": 94.4,
+      "fwdPE": 36.9,
+      "ret": "-17.10%",
+      "daily": "+2.60%"
+    },
+    {
       "company": "KAYNES TECHNOLOGY IND LTD",
       "score": 47,
       "date": "28/11/2026",
@@ -310,6 +319,15 @@
       "daily": "+1.59%"
     },
     {
+      "company": "TRANS & RECTI. LTD",
+      "score": 21,
+      "date": "28/11/2026",
+      "curPE": 28.7,
+      "fwdPE": 22.7,
+      "ret": "-3.85%",
+      "daily": "-0.05%"
+    },
+    {
       "company": "SUBEX LTD",
       "score": 0,
       "date": "28/11/2026",
@@ -344,6 +362,125 @@
       "fwdPE": 57.8,
       "ret": "+39.14%",
       "daily": "+2.13%"
+    }
+  ],
+  "orders": [
+    {
+      "company": "KPIL",
+      "client": "Kalpataru Projects International Ltd (BOM:522287) (Q2 2027) Earnings Cal...",
+      "date": "2026-11-07",
+      "val": "Order Win",
+      "dur": "12-24m",
+      "annVal": "Order Win",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "KEC",
+      "client": "KEC International Ltd (BOM:532714) (Q2 2027) Earnings Call Highlights: R...",
+      "date": "2026-11-04",
+      "val": "INR40,000 Crore",
+      "dur": "12-24m",
+      "annVal": "INR40,000 Crore",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "RVNL",
+      "client": "GPT Infraprojects Ltd (BOM:533761) (Q2 2027) Earnings Call Highlights: R...",
+      "date": "2026-11-07",
+      "val": "Order Win",
+      "dur": "12-24m",
+      "annVal": "Order Win",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "IRCON",
+      "client": "IRCON International Ltd (NSE:IRCON) (Q2 2027) Earnings Call Highlights: ...",
+      "date": "2026-11-07",
+      "val": "INR21,296 Crore",
+      "dur": "12-24m",
+      "annVal": "INR21,296 Crore",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "MTARTECH",
+      "client": "MTAR Technologies Ltd (BOM:543270) (Q1 2027) Earnings Call Highlights: R...",
+      "date": "2026-08-04",
+      "val": "Order Win",
+      "dur": "12-24m",
+      "annVal": "Order Win",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "NCC",
+      "client": "NCC Ltd (BOM:500294) (Q2 2027) Earnings Call Highlights: Record Q2 Reven...",
+      "date": "2026-11-10",
+      "val": "INR6,042 Crore",
+      "dur": "12-24m",
+      "annVal": "INR6,042 Crore",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    },
+    {
+      "company": "GRINFRA",
+      "client": "G R Infraprojects Ltd (BOM:543317) (Q2 2027) Earnings Call Highlights: R...",
+      "date": "2026-11-05",
+      "val": "Order Win",
+      "dur": "12-24m",
+      "annVal": "Order Win",
+      "pct": "Live News",
+      "rev": "NSE/BSE"
+    }
+  ],
+  "vahan": [
+    {
+      "oem": "HERO MOTOCORP",
+      "jun": "Tracked",
+      "jul": "Tracked",
+      "aug": "Tracked",
+      "sep": "Rev +22.5%",
+      "yoy": "-7.1%",
+      "share": "28.8%"
+    },
+    {
+      "oem": "TVS MOTOR",
+      "jun": "Tracked",
+      "jul": "Tracked",
+      "aug": "Tracked",
+      "sep": "Rev +39.4%",
+      "yoy": "+23.9%",
+      "share": "18.7%"
+    },
+    {
+      "oem": "BAJAJ AUTO",
+      "jun": "Tracked",
+      "jul": "Tracked",
+      "aug": "Tracked",
+      "sep": "Rev +57.4%",
+      "yoy": "+16.7%",
+      "share": "11.4%"
+    },
+    {
+      "oem": "MARUTI SUZUKI",
+      "jun": "Tracked",
+      "jul": "Tracked",
+      "aug": "Tracked",
+      "sep": "Rev +26.0%",
+      "yoy": "-14.6%",
+      "share": "40.2%"
+    },
+    {
+      "oem": "M&M AUTO",
+      "jun": "Tracked",
+      "jul": "Tracked",
+      "aug": "Tracked",
+      "sep": "Rev +25.6%",
+      "yoy": "-6.2%",
+      "share": "13.5%"
     }
   ]
 }
