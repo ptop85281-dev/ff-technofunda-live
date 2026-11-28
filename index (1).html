@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financially Free | Techno-Funda & Mutual Fund Suite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0b0e11; color: #e2e8f0; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f1318; }
+        ::-webkit-scrollbar-thumb { background: #262e3a; border-radius: 3px; }
+        .ff-card { background-color: #13171d; border: 1px solid #232a34; border-radius: 8px; }
+        .ff-card:hover { border-color: #10b98166; }
+        .nav-item.active { background-color: #10b9811a; color: #10b981; border-left: 3px solid #10b981; }
+        .badge-green { background: #064e3b; color: #34d399; border: 1px solid #059669; }
+        .badge-red { background: #7f1d1d; color: #f87171; border: 1px solid #dc2626; }
+        .badge-yellow { background: #78350f; color: #fbbf24; border: 1px solid #d97706; }
+        .badge-blue { background: #1e3a8a; color: #60a5fa; border: 1px solid #2563eb; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden select-none">
+
+    <!-- Left Sidebar matching Video -->
+    <aside class="w-60 bg-[#0e1217] border-r border-[#1f2630] flex flex-col justify-between shrink-0">
+        <div>
+            <div class="p-4 border-b border-[#1f2630] flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-400 font-bold">FF</div>
+                    <div>
+                        <div class="font-bold text-sm text-white">Financially Free</div>
+                        <div class="text-[10px] text-slate-400">Money on Your Own Terms</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="p-2 space-y-0.5 text-xs">
+                <button onclick="switchTab('sector')" id="nav-sector" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-chart-area w-4 text-emerald-400"></i> Sector Rotation
+                </button>
+                <button onclick="switchTab('pead')" id="nav-pead" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-bolt w-4 text-amber-400"></i> PEAD Candidates
+                </button>
+                <button onclick="switchTab('orders')" id="nav-orders" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-file-invoice-dollar w-4 text-teal-400"></i> Order Tracking
+                </button>
+                <button onclick="switchTab('mood')" id="nav-mood" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-tachometer-alt w-4 text-rose-400"></i> Market Mood
+                </button>
+                <button onclick="switchTab('master')" id="nav-master" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-table w-4 text-blue-400"></i> Master Tracker
+                </button>
+                <button onclick="switchTab('vahan')" id="nav-vahan" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-car w-4 text-purple-400"></i> Vahan Dashboard
+                </button>
+                <div class="pt-3 pb-1 px-3 text-[10px] font-semibold text-slate-500 uppercase">Mutual Funds & Wealth</div>
+                <button onclick="switchTab('mf')" id="nav-mf" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-filter w-4 text-emerald-400"></i> Fund Screener
+                </button>
+                <button onclick="switchTab('goals')" id="nav-goals" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded text-slate-300 hover:bg-slate-800/50 transition">
+                    <i class="fas fa-bullseye w-4 text-amber-400"></i> Goal Planner
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-3 border-t border-[#1f2630] space-y-2">
+            <div class="ff-card p-2.5 bg-[#12161c]">
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="text-slate-400">Market Mood</span>
+                    <span id="sidebar-regime" class="badge-yellow px-1.5 py-0.5 rounded text-[10px] font-bold">DULL</span>
+                </div>
+                <div class="text-[11px] text-slate-400">NIFTY 500 3M: <span id="sidebar-nifty" class="text-emerald-400 font-semibold">+1.43%</span></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col overflow-hidden">
+        <!-- Top Bar -->
+        <header class="h-13 bg-[#0e1217] border-b border-[#1f2630] px-5 py-2.5 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <h1 id="page-title" class="text-base font-semibold text-white">Sector Rotation Tool</h1>
+                <span id="sector-count-badge" class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">24 Custom Indexes</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <i class="fas fa-search absolute left-3 top-2 text-slate-500 text-xs"></i>
+                    <input type="text" id="globalSearch" onkeyup="filterActiveView()" placeholder="Search sector, stock, fund..." class="bg-[#13171d] border border-[#262e3a] rounded pl-8 pr-3 py-1 text-xs text-white focus:outline-none focus:border-emerald-500 w-60">
+                </div>
+                <button id="liveStatusBtn" onclick="loadLiveData()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium px-3 py-1.5 rounded transition flex items-center gap-1.5">
+                    <i class="fas fa-circle text-[8px] text-emerald-200 animate-pulse"></i> Live NSE Feed
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-5">
+
+            <!-- 1. SECTOR ROTATION VIEW -->
+            <section id="view-sector" class="space-y-4">
+                <div class="ff-card p-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+                    <div class="flex items-center gap-1.5"><span class="text-slate-400 mr-1">RANGE</span>
+                        <button data-r="1W" onclick="setRange('1W')"></button><button data-r="1M" onclick="setRange('1M')"></button><button data-r="3M" onclick="setRange('3M')"></button><button data-r="6M" onclick="setRange('6M')"></button><button data-r="1Y" onclick="setRange('1Y')"></button><button data-r="YTD" onclick="setRange('YTD')"></button></div>
+                    <div class="flex items-center gap-1.5"><span class="text-slate-400 mr-1">SCALE</span>
+                        <button data-sc="lin" onclick="setScale('lin')"></button><button data-sc="log" onclick="setScale('log')"></button></div>
+                    <div class="flex items-center gap-1.5"><span class="text-slate-400 mr-1">MA</span>
+                        <button data-ma="20" onclick="toggleMA(20)"></button><button data-ma="50" onclick="toggleMA(50)"></button><button data-ma="200" onclick="toggleMA(200)"></button></div>
+                    <div class="flex items-center gap-1.5"><span class="text-slate-400 mr-1">VIEW</span>
+                        <button data-v="grid" onclick="setView('grid')"></button><button data-v="table" onclick="setView('table')"></button></div>
+                    <span class="px-2 py-1 rounded bg-[#1b222c] text-emerald-400">Equal Weight Index</span>
+                </div>
+                <div class="ff-card p-3 flex flex-wrap items-center gap-3 text-xs">
+                    <input id="sectorSearch" oninput="renderSectors()" placeholder="Search sector or stock..." class="bg-[#0e1217] border border-[#262e3a] rounded px-3 py-1.5 text-white w-60">
+                    <select id="sectorFilter" onchange="renderSectors()" class="bg-[#0e1217] border border-[#262e3a] rounded px-2 py-1.5 text-white"><option value="all">All</option><option value="top">Top 20</option><option value="bot">Bottom 20</option></select>
+                    <label class="flex items-center gap-1.5 cursor-pointer text-slate-300"><input type="checkbox" id="filterOutperform" onchange="renderSectors()" class="accent-emerald-500"> Above NIFTY 500 Only</label>
+                    <span class="text-slate-500 ml-auto">Click any card to view constituent stocks</span>
+                </div>
+                <div id="sector-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                <div id="drawer" class="hidden fixed top-0 right-0 h-full w-full md:w-[540px] bg-[#0e1217] border-l border-[#232a34] z-50 overflow-y-auto p-4 shadow-2xl"></div>
+            </section>
+
+            <!-- 2. PEAD CANDIDATES VIEW -->
+            <section id="view-pead" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-[#232a34] flex justify-between items-center">
+                        <div>
+                            <h3 class="font-semibold text-sm text-white">PEAD Candidates Dashboard</h3>
+                            <p class="text-xs text-slate-400">Post-Earnings Announcement Drift & Forward PE Compression Scanner</p>
+                        </div>
+                        <button onclick="sortPEAD()" class="text-xs bg-[#1b222c] hover:bg-slate-700 px-3 py-1.5 rounded text-emerald-400 border border-slate-700">Sort by PEAD Score ↓</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0e1217] text-slate-400 border-b border-[#232a34]">
+                                <tr><th class="p-3">Company</th><th class="p-3">PEAD Score %</th><th class="p-3">Result Date</th><th class="p-3">Current PE</th><th class="p-3">Forward PE</th><th class="p-3">Returns %</th><th class="p-3">Daily Ret %</th></tr>
+                            </thead>
+                            <tbody id="pead-table-body" class="divide-y divide-[#1f2630]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. ORDER TRACKING VIEW -->
+            <section id="view-orders" class="hidden space-y-4">
+                <div class="ff-card p-3 flex items-center justify-between text-xs">
+                    <div class="flex gap-2">
+                        <button onclick="toggleOrderMode('all')" id="btn-ord-all" class="px-3 py-1.5 rounded bg-emerald-600 text-white font-semibold">ALL ORDERS</button>
+                        <button onclick="toggleOrderMode('cons')" id="btn-ord-cons" class="px-3 py-1.5 rounded bg-[#1b222c] text-slate-300">COMPANY VIEW (CONSOLIDATED)</button>
+                    </div>
+                    <span class="text-slate-400">AI PDF & Exchange Filing Order Extractor</span>
+                </div>
+                <div class="ff-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0e1217] text-slate-400 border-b border-[#232a34]">
+                                <tr><th class="p-3">Company</th><th class="p-3">Customer / Order Details</th><th class="p-3">Date</th><th class="p-3">Contract Value</th><th class="p-3">Duration</th><th class="p-3">Annual Value</th><th class="p-3">Order Size %</th><th class="p-3">Company Revenue</th></tr>
+                            </thead>
+                            <tbody id="orders-table-body" class="divide-y divide-[#1f2630]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. MARKET MOOD & LIQUIDITY VIEW -->
+            <section id="view-mood" class="hidden space-y-4">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <!-- Semicircular Speedometer Gauge matching Video -->
+                    <div class="ff-card p-5 flex flex-col items-center justify-center text-center">
+                        <div class="text-xs font-semibold text-slate-300 mb-2">The Broader Market</div>
+                        <div class="w-48 h-28 relative">
+                            <canvas id="moodGaugeChart"></canvas>
+                        </div>
+                        <div id="mood-headline" class="text-base font-bold text-amber-400 mt-1">DULL (SELECTIVE)</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Red = Exit | Yellow = Selective | Green = Aggressive</p>
+                    </div>
+
+                    <div class="ff-card p-5 lg:col-span-2 flex flex-col justify-between">
+                        <h3 class="text-sm font-semibold text-white">Market Breadth & Momentum Indicators</h3>
+                        <div class="grid grid-cols-3 gap-3 text-center my-3">
+                            <div class="bg-[#0e1217] p-3 rounded border border-[#232a34]">
+                                <div class="text-xs text-slate-400">Market Momentum</div>
+                                <div id="mood-breadth" class="text-xl font-bold text-amber-400 mt-1">43.1%</div>
+                            </div>
+                            <div class="bg-[#0e1217] p-3 rounded border border-[#232a34]">
+                                <div class="text-xs text-slate-400">NIFTY 500 3M</div>
+                                <div id="mood-nifty" class="text-xl font-bold text-emerald-400 mt-1">+1.43%</div>
+                            </div>
+                            <div class="bg-[#0e1217] p-3 rounded border border-[#232a34]">
+                                <div class="text-xs text-slate-400">% Below 20 DMA</div>
+                                <div class="text-xl font-bold text-rose-400 mt-1">53.5%</div>
+                            </div>
+                        </div>
+                        <div class="text-xs text-slate-400">Monthly Traded Volume acts as a leading liquidity indicator before market tops and bottoms.</div>
+                    </div>
+                </div>
+
+                <!-- Total Monthly Traded Volume in NIFTY 500 -->
+                <div class="ff-card p-5">
+                    <div class="flex justify-between items-center mb-3">
+                        <h3 class="text-sm font-semibold text-white">Total Monthly Traded Volume in NIFTY 500 (₹ Thousand Crores)</h3>
+                        <span class="text-xs text-emerald-400">Green: Monthly Volume | Red: 12M Moving Avg</span>
+                    </div>
+                    <div class="h-64"><canvas id="liquidityChart"></canvas></div>
+                </div>
+            </section>
+
+            <!-- 5. FF MASTER TRACKER VIEW -->
+            <section id="view-master" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-[#232a34]">
+                        <h3 class="font-semibold text-sm text-white">FF Master Tracker — Management Guidance vs Quarterly Execution & Valuation Range</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0e1217] text-slate-400 border-b border-[#232a34]">
+                                <tr><th class="p-3">Company / Price</th><th class="p-3">Key Triggers & Guidance</th><th class="p-3">Q1 FY26 Actual</th><th class="p-3">Q2 FY26 Actual</th><th class="p-3">Execution</th><th class="p-3">Bear — Base — Bull Range</th></tr>
+                            </thead>
+                            <tbody id="master-table-body" class="divide-y divide-[#1f2630]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. VAHAN DASHBOARD VIEW -->
+            <section id="view-vahan" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-[#232a34] flex justify-between items-center">
+                        <h3 class="font-semibold text-sm text-white">Vahan Dashboard — Monthly Production & Market Share Trends</h3>
+                        <span class="badge-blue px-2 py-0.5 rounded text-xs">2W & PV OEMs</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0e1217] text-slate-400 border-b border-[#232a34]">
+                                <tr><th class="p-3">Manufacturer</th><th class="p-3">Jun</th><th class="p-3">Jul</th><th class="p-3">Aug</th><th class="p-3">Sep / Trend</th><th class="p-3">YoY Growth %</th><th class="p-3">Market Share</th></tr>
+                            </thead>
+                            <tbody id="vahan-table-body" class="divide-y divide-[#1f2630]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. MUTUAL FUND SCREENER VIEW -->
+            <section id="view-mf" class="hidden space-y-4">
+                <div class="ff-card overflow-hidden">
+                    <div class="p-4 border-b border-[#232a34] flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="text-sm font-semibold text-white">Mutual Fund Screener — Rolling Consistency, Drawdown & Fund Manager Tenure</h3>
+                        <div class="flex gap-2 text-xs">
+                            <select id="mfTagFilter" onchange="renderMF()" class="bg-[#0e1217] border border-[#262e3a] rounded px-2.5 py-1 text-slate-300">
+                                <option value="ALL">All Performance Tags</option>
+                                <option value="Consistent">Consistent</option>
+                                <option value="Outperformer">Outperformer</option>
+                            </select>
+                            <select id="mfTenureFilter" onchange="renderMF()" class="bg-[#0e1217] border border-[#262e3a] rounded px-2.5 py-1 text-slate-300">
+                                <option value="0">Any Manager Tenure</option>
+                                <option value="5">5+ Yrs on Fund</option>
+                                <option value="10">10+ Yrs on Fund</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-[#0e1217] text-slate-400 border-b border-[#232a34]">
+                                <tr><th class="p-3">Fund Name</th><th class="p-3">Category</th><th class="p-3">1Y</th><th class="p-3">3Y CAGR</th><th class="p-3">5Y CAGR</th><th class="p-3">Max Drawdown</th><th class="p-3">Exp Ratio</th><th class="p-3">Mgr Tenure</th><th class="p-3">Performance</th></tr>
+                            </thead>
+                            <tbody id="mf-table-body" class="divide-y divide-[#1f2630]"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. GOAL PLANNER VIEW -->
+            <section id="view-goals" class="hidden space-y-4">
+                <div class="ff-card p-5">
+                    <h3 class="text-base font-bold text-white mb-1">Where You Want To Go — Goal Bucket Planner</h3>
+                    <p class="text-xs text-slate-400 mb-4">Inflation-adjusted life goals & monthly SIP bucket allocation (₹1,25,000/month sample)</p>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="bg-[#0e1217] p-4 rounded border border-emerald-500/40">
+                            <div class="flex justify-between text-xs"><span class="text-emerald-400 font-bold">Emergency Fund</span><span class="badge-green px-1.5 rounded">FULL</span></div>
+                            <div class="text-xl font-bold text-white mt-2">₹24.0 L</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Target: Now | 100% Funded</div>
+                            <div class="w-full bg-slate-800 h-2 rounded mt-3"><div class="bg-emerald-400 h-2 rounded w-full"></div></div>
+                        </div>
+                        <div class="bg-[#0e1217] p-4 rounded border border-[#232a34]">
+                            <div class="flex justify-between text-xs"><span class="text-amber-400 font-bold">Child Education</span><span>SIP: ₹25,500/m</span></div>
+                            <div class="text-xl font-bold text-white mt-2">₹1.67 Cr</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Inflation 8% | Target 2036</div>
+                            <div class="w-full bg-slate-800 h-2 rounded mt-3"><div class="bg-amber-400 h-2 rounded w-3/5"></div></div>
+                        </div>
+                        <div class="bg-[#0e1217] p-4 rounded border border-[#232a34]">
+                            <div class="flex justify-between text-xs"><span class="text-blue-400 font-bold">Dream Home</span><span>SIP: ₹40,000/m</span></div>
+                            <div class="text-xl font-bold text-white mt-2">₹5.35 Cr</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Inflation 6% | Target 2046</div>
+                            <div class="w-full bg-slate-800 h-2 rounded mt-3"><div class="bg-blue-400 h-2 rounded w-2/5"></div></div>
+                        </div>
+                        <div class="bg-[#0e1217] p-4 rounded border border-[#232a34]">
+                            <div class="flex justify-between text-xs"><span class="text-purple-400 font-bold">Retirement Freedom</span><span>SIP: ₹59,500/m</span></div>
+                            <div class="text-xl font-bold text-white mt-2">₹61.05 Cr</div>
+                            <div class="text-[11px] text-slate-400 mt-1">Inflation 6% | Target 2056</div>
+                            <div class="w-full bg-slate-800 h-2 rounded mt-3"><div class="bg-purple-400 h-2 rounded w-1/3"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const sectorData = []; const mk = { dates: [], nifty: [] };
+        const peadData = [
+            { company: "Wheels India", score: 24, date: "27/07/2026", curPE: 31.5, fwdPE: 23.5, ret: "+41.18%", daily: "+20.00%" },
+            { company: "Cyient DLM", score: 16, date: "21/07/2026", curPE: 97.5, fwdPE: 75.8, ret: "+69.54%", daily: "+16.48%" },
+            { company: "Subex", score: 37, date: "05/08/2026", curPE: 36.1, fwdPE: 13.7, ret: "+36.01%", daily: "+14.40%" }
+        ];
+        const orderData = [
+            { company: "GRV Infra Projects Ltd", client: "NHAI Highway EPC Award", date: "02 Aug 2026", val: "₹2,666.1 Cr", dur: "24 months", annVal: "₹1,333.0 Cr", pct: "205.2%", rev: "₹649.5 Cr" },
+            { company: "Swan Defence & Heavy Ind.", client: "International Customer", date: "30 Jul 2026", val: "₹460.4 Cr", dur: "5 months", annVal: "₹460.4 Cr", pct: "184.5%", rev: "₹249.5 Cr" },
+            { company: "MTAR Technologies Ltd", client: "Clean Energy Order", date: "17 Jun 2026", val: "₹550.6 Cr", dur: "12 months", annVal: "₹550.6 Cr", pct: "61.6%", rev: "₹893.3 Cr" }
+        ];
+        const masterData = [
+            { company: "CDSL", price: "₹1,542.6", pe: "47.31", trigger: "Demat account additions & market transaction volume growth", q1: "Beat (+22% YoY)", q2: "Beat (+26% YoY)", status: "Beat", bear: "₹1,200", base: "₹1,550", bull: "₹1,850" },
+            { company: "GARWARE HI-TECH", price: "₹3,964.5", pe: "41.39", trigger: "PPF & Sun Control film capacity doubling; FY27 revenue guidance ₹2,500 Cr+", q1: "In-Line (+18%)", q2: "Beat (Margin 21%)", status: "Beat", bear: "₹3,100", base: "₹3,950", bull: "₹4,600" },
+            { company: "KPIT TECH", price: "₹1,411.0", pe: "55.9", trigger: "EV software & SDV pipeline; 18-22% CC growth guidance", q1: "Beat (+20% CC)", q2: "Neutral (Slow EU)", status: "Neutral", bear: "₹1,250", base: "₹1,450", bull: "₹1,750" }
+        ];
+        const vahanData = [
+            { oem: "HERO MOTOCORP LTD", jun: "4,42,040", jul: "4,49,540", aug: "4,13,388", sep: "3,95,284", yoy: "+6.4%", share: "28.8%" },
+            { oem: "HONDA MOTORCYCLE (HMSI)", jun: "4,83,039", jul: "4,50,653", aug: "4,72,332", sep: "4,48,534", yoy: "+12.8%", share: "24.7%" },
+            { oem: "TVS MOTOR COMPANY", jun: "3,65,759", jul: "3,56,829", aug: "3,94,352", sep: "3,82,912", yoy: "+18.4%", share: "18.7%" }
+        ];
+        const mfData = [
+            { name: "Parag Parikh Flexi Cap Fund", cat: "Flexi Cap", y1: "24.8%", y3: "19.2%", y5: "21.4%", dd: "-18.2%", exp: "0.63%", tenure: 11.4, tag: "Consistent" },
+            { name: "Motilal Oswal Midcap Fund", cat: "Mid Cap", y1: "31.2%", y3: "24.7%", y5: "23.8%", dd: "-25.1%", exp: "0.70%", tenure: 6.2, tag: "Outperformer" },
+            { name: "Nippon India Small Cap Fund", cat: "Small Cap", y1: "28.4%", y3: "23.1%", y5: "26.5%", dd: "-30.5%", exp: "0.68%", tenure: 13.6, tag: "Consistent" },
+            { name: "HDFC Balanced Advantage Fund", cat: "Hybrid", y1: "19.5%", y3: "17.8%", y5: "18.9%", dd: "-14.8%", exp: "0.78%", tenure: 4.5, tag: "Outperformer" }
+        ];
+
+        const titles = { sector: "Sector Rotation Tool", pead: "PEAD Candidates Dashboard", orders: "Order Tracker Dashboard", mood: "Market Mood & NIFTY 500 Liquidity", master: "FF Master Tracker", vahan: "Vahan Dashboard", mf: "Mutual Fund Screener", goals: "Goal Bucket Planner" };
+        function switchTab(tab) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('view-' + tab).classList.remove('hidden');
+            document.getElementById('nav-' + tab).classList.add('active');
+            document.getElementById('page-title').innerText = titles[tab];
+            if (tab === 'mood') { renderLiquidityChart(); renderMoodGauge(); }
+        }
+
+        const RANGES = { '1W': 5, '1M': 21, '3M': 63, '6M': 126, '1Y': 252, 'YTD': 0 };
+        let rng = '6M', scale = 'lin', view = 'grid', maOn = { 20: false, 50: false, 200: false }, secCharts = [], drawerChart = null, curSec = null;
+        const N = () => mk.dates.length;
+        function startIdx(k = rng) {
+            if (k !== 'YTD') return Math.max(0, N() - 1 - RANGES[k]);
+            const y = mk.dates[N() - 1].slice(0, 4); const i = mk.dates.findIndex(d => d.startsWith(y));
+            return Math.max(0, i - 1);
+        }
+        const rb = (a, s) => a.slice(s).map(v => +(v / a[s] * 100).toFixed(2));
+        const ma = (a, n) => a.map((_, i) => i < n - 1 ? null : a.slice(i - n + 1, i + 1).reduce((x, y) => x + y, 0) / n);
+        const retOf = (a, s) => (a[a.length - 1] / a[s] - 1) * 100;
+        const fmt = v => v == null ? '–' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+        const cls = v => v == null ? 'text-slate-500' : v >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const btn = on => `px-2.5 py-1 rounded font-medium ${on ? 'bg-emerald-600 text-white' : 'bg-[#1b222c] text-slate-300 hover:text-white'}`;
+        const spark = a => { if (!a || a.length < 2) return ''; const mn = Math.min(...a), mx = Math.max(...a), w = 60, h = 18; const p = a.map((v, i) => `${(i / (a.length - 1) * w).toFixed(1)},${(h - (v - mn) / ((mx - mn) || 1) * h).toFixed(1)}`).join(' '); return `<svg width="${w}" height="${h}"><polyline fill="none" stroke="${a[a.length - 1] >= a[0] ? '#10b981' : '#f43f5e'}" stroke-width="1.5" points="${p}"/></svg>`; };
+
+        function paintBtns() {
+            document.querySelectorAll('[data-r]').forEach(b => { b.className = btn(b.dataset.r === rng); b.innerText = b.dataset.r; });
+            document.querySelectorAll('[data-sc]').forEach(b => { b.className = btn(b.dataset.sc === scale); b.innerText = b.dataset.sc === 'lin' ? 'Lin' : 'Log'; });
+            document.querySelectorAll('[data-ma]').forEach(b => { b.className = btn(maOn[b.dataset.ma]); b.innerText = b.dataset.ma; });
+            document.querySelectorAll('[data-v]').forEach(b => { b.className = btn(b.dataset.v === view); b.innerText = b.dataset.v === 'grid' ? 'Grid' : 'Table'; });
+        }
+        function refreshSector() { paintBtns(); renderSectors(); if (curSec && !document.getElementById('drawer').classList.contains('hidden')) showSectorDetail(curSec.name); }
+        function setRange(k) { rng = k; refreshSector(); }
+        function setScale(k) { scale = k; refreshSector(); }
+        function toggleMA(n) { maOn[n] = !maOn[n]; refreshSector(); }
+        function setView(k) { view = k; refreshSector(); }
+
+        function mkChart(ctx, sec, big) {
+            const s = startIdx(), a = sec.idx, base = a[s];
+            const col = retOf(a, s) >= 0 ? '#10b981' : '#f43f5e';
+            const ds = [
+                { data: rb(a, s), borderColor: col, borderWidth: 2, pointRadius: 0, tension: .2 },
+                { data: rb(mk.nifty, s), borderColor: '#94a3b8', borderDash: [3, 3], borderWidth: 1.5, pointRadius: 0 }
+            ];
+            const mc = { 20: '#fbbf24', 50: '#60a5fa', 200: '#c084fc' };
+            [20, 50, 200].filter(n => maOn[n]).forEach(n => ds.push({ data: ma(a, n).slice(s).map(v => v == null ? null : +(v / base * 100).toFixed(2)), borderColor: mc[n], borderWidth: 1, pointRadius: 0 }));
+            return new Chart(ctx, { type: 'line', data: { labels: mk.dates.slice(s), datasets: ds }, options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, plugins: { legend: { display: false }, tooltip: { enabled: big } }, scales: { x: { display: big, ticks: { color: '#64748b', maxTicksLimit: 6, font: { size: 9 } }, grid: { display: false } }, y: { type: scale === 'log' ? 'logarithmic' : 'linear', grid: { color: '#1f2630' }, ticks: { color: '#64748b', font: { size: 9 } } } } } });
+        }
+
+        function renderSectors() {
+            const grid = document.getElementById('sector-grid');
+            secCharts.forEach(c => c.destroy()); secCharts = []; grid.innerHTML = '';
+            if (!sectorData.length || !N()) { grid.innerHTML = '<div class="text-slate-400 text-sm p-6">Live data load thay chhe... (data.json)</div>'; return; }
+            const s = startIdx(), q = (document.getElementById('sectorSearch').value || '').toLowerCase(), nr = retOf(mk.nifty, s);
+            let list = sectorData.map(x => ({ ...x, r: retOf(x.idx, s), t: retOf(x.idx, x.idx.length - 2) }))
+                .filter(x => (!document.getElementById('filterOutperform').checked || x.r > nr) && (!q || x.name.toLowerCase().includes(q) || x.stocks.some(t => (t.name + t.sym).toLowerCase().includes(q))))
+                .sort((a, b) => b.r - a.r);
+            const f = document.getElementById('sectorFilter').value;
+            if (f === 'top') list = list.slice(0, 20); if (f === 'bot') list = list.slice(-20).reverse();
+            document.getElementById('sector-count-badge').innerText = `${list.length} Custom Indexes`;
+            if (view === 'table') {
+                grid.className = 'block';
+                const ks = Object.keys(RANGES);
+                grid.innerHTML = `<div class="ff-card overflow-x-auto"><table class="w-full text-left text-xs"><thead class="bg-[#0e1217] text-slate-400"><tr><th class="p-3">Sector</th><th>Stocks</th>${ks.map(k => `<th>${k}</th>`).join('')}<th>vs NIFTY (${rng})</th></tr></thead><tbody class="divide-y divide-[#1f2630]">${list.map(x => `<tr class="hover:bg-slate-800/40 cursor-pointer" data-n="${x.name}"><td class="p-3 font-medium text-white">${x.name}</td><td>${x.stocksCount}</td>${ks.map(k => `<td class="${cls(retOf(x.idx, startIdx(k)))}">${fmt(retOf(x.idx, startIdx(k)))}</td>`).join('')}<td class="${cls(x.r - nr)}">${fmt(x.r - nr)}</td></tr>`).join('')}</tbody></table></div>`;
+                grid.querySelectorAll('tr[data-n]').forEach(tr => tr.onclick = () => showSectorDetail(tr.dataset.n));
+                return;
+            }
+            grid.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4';
+            list.forEach((x, i) => {
+                const card = document.createElement('div');
+                card.className = 'ff-card p-4 cursor-pointer transition';
+                card.onclick = () => showSectorDetail(x.name);
+                card.innerHTML = `<div class="flex justify-between items-start mb-2"><div><div class="font-semibold text-sm text-white">${x.name}</div><div class="text-[11px] text-slate-400">${x.stocksCount} stocks</div></div><div class="text-right"><div class="font-bold text-sm ${cls(x.r)}">${fmt(x.r)}</div><div class="text-[11px] ${cls(x.t)}">Today ${fmt(x.t)}</div></div></div><div class="h-32"><canvas id="secChart-${i}"></canvas></div><div class="flex items-center gap-4 text-[10px] text-slate-400 mt-2"><span class="flex items-center gap-1"><span class="w-2 h-0.5 ${x.r >= 0 ? 'bg-emerald-400' : 'bg-rose-400'} inline-block"></span> ${x.name}</span><span class="flex items-center gap-1"><span class="w-2 h-0.5 bg-slate-500 inline-block"></span> NIFTY 500</span></div>`;
+                grid.appendChild(card);
+                secCharts.push(mkChart(document.getElementById(`secChart-${i}`).getContext('2d'), x, false));
+            });
+        }
+
+        function showSectorDetail(name) {
+            const sec = sectorData.find(x => x.name === name); if (!sec) return;
+            curSec = sec;
+            const s = startIdx(), r = retOf(sec.idx, s), nr = retOf(mk.nifty, s), d = document.getElementById('drawer');
+            const stocks = [...sec.stocks].sort((a, b) => (b.mcap || 0) - (a.mcap || 0));
+            d.innerHTML = `<div class="flex justify-between items-start mb-3"><div><div class="text-base font-bold text-white">${sec.name}</div><div class="text-xs text-slate-400">Sector <span class="${cls(r)}">${fmt(r)}</span> · NIFTY 500 <span class="${cls(nr)}">${fmt(nr)}</span> · ${sec.stocks.length} stocks · ${rng}</div></div><button onclick="closeDrawer()" class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 hover:text-white text-xs">✕</button></div>
+                <div class="h-56 mb-3"><canvas id="drawerChart"></canvas></div>
+                <table class="w-full text-left text-xs"><thead class="text-slate-400 border-b border-[#232a34]"><tr><th class="py-2">STOCK</th><th>MCAP (CR)</th><th>PRICE</th><th>TODAY</th><th>${rng}</th><th>TREND</th></tr></thead><tbody class="divide-y divide-[#1f2630]">${stocks.map(t => `<tr><td class="py-2 font-medium text-white">${t.name}</td><td>${t.mcap ? t.mcap.toLocaleString('en-IN') : '–'}</td><td>₹${t.price.toLocaleString('en-IN')}</td><td class="${cls(t.ret['1D'])}">${fmt(t.ret['1D'])}</td><td class="${cls(t.ret[rng])}">${fmt(t.ret[rng])}</td><td>${spark(t.spark)}</td></tr>`).join('')}</tbody></table>`;
+            d.classList.remove('hidden');
+            if (drawerChart) drawerChart.destroy();
+            drawerChart = mkChart(document.getElementById('drawerChart').getContext('2d'), sec, true);
+        }
+        function closeDrawer() { document.getElementById('drawer').classList.add('hidden'); }
+
+        let peadAsc = false;
+        function renderPEAD() {
+            document.getElementById('pead-table-body').innerHTML = peadData.map(p => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-medium text-emerald-400">${p.company}</td><td class="p-3 font-bold ${p.score > 0 ? 'text-emerald-400' : 'text-rose-400'}">${p.score}</td><td class="p-3 text-slate-400">${p.date}</td><td class="p-3 text-rose-300">${p.curPE}</td><td class="p-3 text-emerald-300 font-semibold">${p.fwdPE}</td><td class="p-3 ${p.ret.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'} font-semibold">${p.ret}</td><td class="p-3 ${p.daily.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'}">${p.daily}</td></tr>`).join('');
+        }
+        function sortPEAD() { peadAsc = !peadAsc; peadData.sort((a, b) => peadAsc ? a.score - b.score : b.score - a.score); renderPEAD(); }
+
+        function renderOrders() {
+            document.getElementById('orders-table-body').innerHTML = orderData.map(o => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-medium text-emerald-400">${o.company}</td><td class="p-3 text-slate-300">${o.client}</td><td class="p-3 text-slate-400">${o.date}</td><td class="p-3 font-semibold text-white">${o.val}</td><td class="p-3 text-slate-400">${o.dur}</td><td class="p-3 text-emerald-300">${o.annVal}</td><td class="p-3"><span class="badge-green px-2 py-0.5 rounded font-bold">${o.pct}</span></td><td class="p-3 text-slate-400">${o.rev}</td></tr>`).join('');
+        }
+        function toggleOrderMode(m) {
+            document.getElementById('btn-ord-all').className = m === 'all' ? 'px-3 py-1.5 rounded bg-emerald-600 text-white font-semibold' : 'px-3 py-1.5 rounded bg-[#1b222c] text-slate-300';
+            document.getElementById('btn-ord-cons').className = m === 'cons' ? 'px-3 py-1.5 rounded bg-emerald-600 text-white font-semibold' : 'px-3 py-1.5 rounded bg-[#1b222c] text-slate-300';
+        }
+
+        let gaugeChart = null;
+        function renderMoodGauge() {
+            if (gaugeChart) gaugeChart.destroy();
+            gaugeChart = new Chart(document.getElementById('moodGaugeChart').getContext('2d'), {
+                type: 'doughnut',
+                data: { labels: ['Bear', 'Dull', 'Bull'], datasets: [{ data: [33, 34, 33], backgroundColor: ['#ef4444', '#f59e0b', '#10b981'], borderWidth: 0 }] },
+                options: { rotation: -90, circumference: 180, cutout: '70%', plugins: { legend: { display: false } } }
+            });
+        }
+
+        let liqChart = null;
+        function renderLiquidityChart() {
+            if (liqChart) liqChart.destroy();
+            liqChart = new Chart(document.getElementById('liquidityChart').getContext('2d'), {
+                type: 'line',
+                data: {
+                    labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+                    datasets: [
+                        { label: 'Monthly Traded Volume (₹L Cr)', data: [0.9, 1.4, 2.2, 1.9, 2.8, 4.9, 3.4, 3.8], borderColor: '#10b981', backgroundColor: '#10b98122', fill: true, tension: 0.3 },
+                        { label: '12M Moving Avg', data: [0.85, 1.1, 1.8, 1.95, 2.3, 3.7, 3.5, 3.6], borderColor: '#ef4444', borderWidth: 2, tension: 0.3 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { grid: { color: '#1f2630' } }, y: { grid: { color: '#1f2630' } } } }
+            });
+        }
+
+        function renderMaster() {
+            document.getElementById('master-table-body').innerHTML = masterData.map(m => `<tr class="hover:bg-slate-800/40"><td class="p-3"><div class="font-bold text-white">${m.company}</div><div class="text-slate-400">${m.price} | PE: ${m.pe}</div></td><td class="p-3 max-w-xs text-slate-300">${m.trigger}</td><td class="p-3 text-emerald-400">${m.q1}</td><td class="p-3 text-emerald-400">${m.q2}</td><td class="p-3"><span class="${m.status === 'Beat' ? 'badge-green' : 'badge-yellow'} px-2 py-0.5 rounded">${m.status}</span></td><td class="p-3 text-slate-300">${m.bear} — <span class="text-white font-semibold">${m.base}</span> — <span class="text-emerald-400 font-semibold">${m.bull}</span></td></tr>`).join('');
+        }
+
+        function renderVahan() {
+            document.getElementById('vahan-table-body').innerHTML = vahanData.map(v => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${v.oem}</td><td class="p-3">${v.jun}</td><td class="p-3">${v.jul}</td><td class="p-3">${v.aug}</td><td class="p-3 text-slate-300">${v.sep}</td><td class="p-3 ${v.yoy.startsWith('-') ? 'text-rose-400' : 'text-emerald-400'} font-bold">${v.yoy}</td><td class="p-3 text-emerald-400 font-semibold">${v.share}</td></tr>`).join('');
+        }
+
+        function renderMF() {
+            const tag = document.getElementById('mfTagFilter')?.value || 'ALL';
+            const minT = parseFloat(document.getElementById('mfTenureFilter')?.value || 0);
+            document.getElementById('mf-table-body').innerHTML = mfData.filter(f => (tag === 'ALL' || f.tag === tag) && f.tenure >= minT).map(f => `<tr class="hover:bg-slate-800/40"><td class="p-3 font-semibold text-white">${f.name}</td><td class="p-3 text-slate-400">${f.cat}</td><td class="p-3 text-emerald-400">${f.y1}</td><td class="p-3 text-emerald-400 font-semibold">${f.y3}</td><td class="p-3 text-emerald-400 font-semibold">${f.y5}</td><td class="p-3 text-rose-400">${f.dd}</td><td class="p-3 text-slate-400">${f.exp}</td><td class="p-3">${f.tenure} yrs</td><td class="p-3"><span class="${f.tag === 'Consistent' ? 'badge-green' : 'badge-blue'} px-2 py-0.5 rounded">${f.tag}</span></td></tr>`).join('');
+        }
+
+        function filterActiveView() {
+            const q = document.getElementById('globalSearch').value.toLowerCase();
+            document.querySelectorAll('tbody tr').forEach(r => r.style.display = r.innerText.toLowerCase().includes(q) ? '' : 'none');
+        }
+
+        async function loadLiveData() {
+            try {
+                const res = await fetch('./data.json?t=' + Date.now());
+                if (!res.ok) return;
+                const live = await res.json();
+                if (live.sectors?.length) { sectorData.length = 0; sectorData.push(...live.sectors); mk.dates = live.dates || []; mk.nifty = live.nifty || []; refreshSector(); }
+                if (live.pead?.length) { peadData.length = 0; peadData.push(...live.pead); renderPEAD(); }
+                if (live.orders?.length) { orderData.length = 0; orderData.push(...live.orders); renderOrders(); }
+                if (live.vahan?.length) { vahanData.length = 0; vahanData.push(...live.vahan); renderVahan(); }
+                if (live.marketMood) {
+                    document.getElementById('sidebar-regime').innerText = live.marketMood.regime;
+                    document.getElementById('sidebar-nifty').innerText = live.marketMood.nifty3M;
+                    document.getElementById('mood-breadth').innerText = live.marketMood.breadth200DMA;
+                    document.getElementById('mood-nifty').innerText = live.marketMood.nifty3M;
+                    document.getElementById('mood-headline').innerText = 'REGIME: ' + live.marketMood.regime;
+                }
+                if (live.lastUpdated) {
+                    document.getElementById('liveStatusBtn').innerHTML = `<i class="fas fa-circle text-[8px] text-emerald-200 animate-pulse"></i> Live: ${live.lastUpdated}`;
+                }
+            } catch (e) { console.log(e); }
+        }
+
+        paintBtns(); renderSectors(); renderPEAD(); renderOrders(); renderMaster(); renderVahan(); renderMF();
+        window.addEventListener('DOMContentLoaded', loadLiveData);
+    </script>
+</body>
+</html>
